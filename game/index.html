@@ -440,6 +440,7 @@
     #story-goals .sg-row.ok { color: #86efac; }
     body:not(.story) #story-goals { display: none !important; }
     body:not(.mode-game) #story-goals, body.mode-ending #story-goals { display: none !important; }
+    .how-sec.story-only { display: none; } body.story .how-sec.story-only { display: block; }
 </style>
 <style id="kids-css">
 #kids{--bg:#1a0f0a;--panel:#2a1a12ee;--line:#6b3b26;--ink:#ffe9d6;--dim:#c9a68c;--life:#5fe38a;--shield:#6ec1ff;--power:#ffd25a;--bad:#ff6b5a;--acc:#ff8a3d}
@@ -468,6 +469,7 @@
 #kids button:disabled{opacity:.35;cursor:not-allowed}
 #kids button.sw{flex:1;background:#555;color:#fff}
 #kids button.sw.on{background:var(--life);color:#0a2a14}
+#kids button.sw.locked{opacity:.7;outline:2px dashed rgba(255,255,255,.4);outline-offset:-3px}
 #kids button.up{flex:1.3;background:var(--power)}
 #kids #k_next{position:fixed;right:12px;bottom:calc(max(var(--trayh,190px),150px) + 12px);font-family:Orbitron,sans-serif;font-size:16px;padding:14px 20px;border-radius:14px;box-shadow:0 4px 0 #8a3c0e}
 #kids #k_toast_unused{position:fixed;left:50%;top:104px;transform:translateX(-50%);background:#000c;border:2px solid var(--acc);padding:9px 16px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center;z-index:5}
@@ -503,6 +505,7 @@ body.kids #exit-building-btn,body.kids #toggle-fps-btn,body.kids #replay-cutscen
 #kids .srow small{display:block;color:var(--dim);font-weight:400;font-size:12px}
 #kids .sctl{display:flex;align-items:center;flex-shrink:0}
 #kids .sctl input{width:80px;margin-left:8px}
+body.kids #intro-tut-btn{display:none!important}
 
 body:not(.kids) #kids{display:none!important}
 
@@ -619,10 +622,10 @@ body:not(.kids) #kids{display:none!important}
         <p>Everything you do costs <b>power (kW)</b>, and you only get a limited amount each sol. So the real game is choosing what to power and what to leave off.</p>
       </div></details>
       <details class="how-sec" open><summary>🔁 HOW A SOL (DAY) WORKS</summary><div class="how-body"><ol class="how-steps">
-        <li>Watch for <b>weather days</b>. Solar flares and dust storms fill a whole day. Some warn you the day before, but not all: use <b>Weather Outlook</b> at the Comms Dish to look ahead, then prepare on the day before.</li>
-        <li><b>Click a building</b> to open its control panel on the right, and press its actions there. Or press <kbd>V</kbd> for first person, walk to a building's <b>door</b> and press <kbd>E</kbd> to go inside and press the glowing <b>wall buttons</b>. Each action can be used <b>once per sol</b>.</li>
-        <li>Collect <b>scrap</b> and explore if you like (see below).</li>
-        <li>There are no chores: every action costs power or scrap and only improves your chances. Spend your power on what matters most, then press <b>End Sol &amp; Decide</b>. First comes the <b>evening decision</b>: one big choice with three plans (safe, balanced or bold). Then the night passes: supplies drain, new power arrives and the next day begins.</li>
+        <li><b>Check the day.</b> A <b>flare</b> or <b>dust</b> day shows a red label in the top bar and a banner. Those days are normal working days with <b>no evening decision</b>: what you prepared the day before, and what you do today, decides the damage. Use the Comms <b>Weather Outlook</b> to see them coming.</li>
+        <li><b>Act.</b> Click a building to open its control panel on the right and press its actions. Or press <kbd>V</kbd> for first person, walk up to a building's <b>door</b> (doors only work when you are on foot) and press <kbd>E</kbd>, then walk up to a glowing <b>wall button</b> (you must be within about 3 m) and press <kbd>E</kbd>. Each action works <b>once per sol</b>.</li>
+        <li><b>Collect and process.</b> Scrap on the map is <b>RAW</b>. Bring it in (or send the rover for it) and run <b>PROCESS RAW SCRAP</b> in the Food Silo to make it usable.</li>
+        <li><b>End the sol.</b> Every action costs power, scrap or a stat such as morale or panel cleanliness, and none is free. Press <b>End Sol</b>. On normal days the <b>evening decision</b> comes first: four plans, each trading a different resource. Then night passes, supplies drain and new power arrives.</li>
       </ol></div></details>
       <details class="how-sec"><summary>📊 WHAT EACH NUMBER MEANS</summary><div class="how-body"><div class="how-grid">
         <div class="how-item"><b>O₂ (oxygen)</b><small>Air for the crew. Drops about 7% a sol at first and MORE every sol as the base wears down (a Habitat upgrade slows it). At 0% the mission ends. Make more with MOXIE in the Habitat.</small></div>
@@ -634,31 +637,47 @@ body:not(.kids) #kids{display:none!important}
         <div class="how-item" style="border-color:#fb923c"><b>EVENING DECISION</b><small>Every sol ends with one choice. Read the situation, check the numbers, and pick a plan. Four plans, and none is labelled. Read what each one gives and costs, and watch for “Could go either way” plans. Keep 2–3 kW in reserve so you can afford more of them. Your choices carry into the night.</small></div>
         <div class="how-item" style="border-color:#34d399"><b>NEXT SOL</b><small>An estimate of how much power you will get tomorrow after modules that are ON use their standby power.</small></div>
         <div class="how-item" style="border-color:#c084fc"><b>SCIENCE</b><small>Your score. You need the goal AND a crew still alive at the end of Sol 20. Earn it with the spectrometer, comms uplinks, the rover and exploring.</small></div>
-        <div class="how-item" style="border-color:#94a3b8"><b>SCRAP</b><small>Salvaged metal. Pay for upgrades and repairs (module upgrades, the rover, shielding, patching leaks).</small></div>
+        <div class="how-item" style="border-color:#94a3b8"><b>SCRAP</b><small>Usable metal. Pay for upgrades, repairs and rover modules. You get it by processing RAW scrap, salvaging parts and from some decisions.</small></div>
+        <div class="how-item" style="border-color:#fb923c"><b>RAW</b><small>Scrap from the map and from rover trips arrives RAW and cannot be spent yet. Use PROCESS RAW SCRAP in the Food Silo (1 kW, up to 3 pieces at a time).</small></div>
+        <div class="how-item" style="border-color:#c084fc"><b>SAMPLES</b><small>Rock samples are a research stat. Core Drill, the rover and some decisions give them; Deep Rock Analysis spends 6 for a big science jump.</small></div>
+        <div class="how-item" style="border-color:#f87171"><b>FLARE / DUST DAY label</b><small>A red pill in the top bar and a banner under it tell you the day is a flare or dust day. Those days have no evening decision.</small></div>
         <div class="how-item" style="border-color:#fbbf24"><b>UPGRADES (Lv 1 to 4)</b><small>Every module can be upgraded three times. Each level costs more scrap (2, then 4, then 7) but gives a bigger bonus: stronger actions, free gains each sol, slower wear. The Comms Array also lets Weather Outlook see 1, 2, then 3 sols ahead.</small></div>
         <div class="how-item" style="border-color:#34d399"><b>MODULE POWER</b><small>Switching a module OFF saves its standby kW every sol, but that building wears down twice as fast and its buttons lock. Habitat and Silo also leak air, shield and food. Good for a dark day, bad for a long time.</small></div>
         <div class="how-item" style="border-color:#94a3b8"><b>Module health bars</b><small>Each building has a hidden condition (crew morale, panel cleanliness, instrument calibration, crop health, antenna alignment). They fade each sol. Under 70% that module only gives 75% of its results, under 40% only half. Crew morale also leaks air and shield. Calibration sets Lab science, alignment sets Comms science, how far the Outlook sees, how many warnings you get and how fast Earth replies. Panel cleanliness is up to half your power. Crop health and water set your harvest size. Maintenance buttons restore them.</small></div>
       </div></div></details>
       <details class="how-sec"><summary>🏠 THE FIVE MODULES + ON/OFF SWITCHES</summary><div class="how-body">
-        <p>🏠 <b>Habitat</b>: oxygen, shielding, storm shelter, movie night. · ☀️ <b>Solar Array</b>: power, battery, dust brushing. · 🔬 <b>Research Lab</b>: science and calibration. · 🌱 <b>Food Silo</b>: crops and spare parts. · 📡 <b>Comms Dish</b>: send science to Earth.</p>
+        <p>🏠 <b>Habitat</b>: oxygen, shielding, storm shelter, movie night. · ☀️ <b>Solar Array</b>: power, battery, dust brushing. · 🔬 <b>Research Lab</b>: science and calibration. · 🌱 <b>Food Silo</b>: crops, spare parts and the scrap workshop (PROCESS RAW SCRAP). · 📡 <b>Comms Dish</b>: send science to Earth.</p>
         <p>Every module except solar has a <b>POWER switch</b> on the left side of its door. <b>ON</b> uses standby power each sol (Habitat 1, Lab 2, Silo 1, Comms 1 kW) but gives small free gains by itself. <b>OFF</b> saves that power, but locks the module's buttons (except the storm shelter), makes its health bar fade twice as fast, and the Habitat and Silo leak supplies. Floating labels over each building show its ON/OFF state.</p>
       </div></details>
       <details class="how-sec"><summary>🔩 SCRAP, HILLS &amp; THE ROVER</summary><div class="how-body">
-        <p><b>Raw scrap must be processed.</b> Scrap you pick up outside or get from the rover is <b>RAW</b> (see the RAW counter at the top). Press <b>PROCESS RAW SCRAP</b> in the Food Silo workshop (1 kW, up to 3 pieces at a time) to turn it into usable scrap for upgrades and repairs.</p>
-        <p>Each sol, <b>1–3 pieces of scrap</b> appear as glowing amber markers on the map. <b>Click one</b> to claim it (in first person, aim at it within about 9 m). The minimap shows them as yellow squares.</p>
-        <p>The <b>cyan beacons</b> on the far hills are exploration sites (cyan diamonds on the minimap). Click one to <b>send the rover</b> (2 kW). It drives there and comes back after 2–4 sols with science. The first visit pays the most. Or walk there in first person and <b>survey on foot</b> for +2 science (adds a little radiation).</p>
+        <p><b>Raw scrap must be processed.</b> Each sol 1–3 pieces of scrap appear on the map (amber markers; yellow squares on the minimap). Click one to claim it (in first person, aim at it within about 9 m). It arrives as <b>RAW</b>. Press <b>PROCESS RAW SCRAP</b> in the Food Silo (1 kW, up to 3 at a time) to turn it into usable scrap.</p>
+        <p><b>The rover</b> never stops being useful, and it is never storm-proof. At its panel you can: send it to a <b>cyan beacon</b> on the far hills (<b>3 kW</b>, or 2 with the Solar Charger; it returns after 2–4 sols with science, samples and raw scrap, and the first visit pays most), <b>fetch scrap</b> from the map (3 kW), <b>sweep the solar panels</b> (2 kW, +25% clean) or <b>cover</b> itself (2 kW). Modules cost scrap: Cargo Bay (4, +30% science), Solar Charger (3, cheaper trips), Storm Shell (4, halves storm damage chance). A broken rover needs 3 scrap to repair.</p>
+        <p><b>Storms and the rover:</b> on a flare or dust day an uncovered rover can break, even when parked at base. Cover it on the day before. You can also walk to a beacon and survey on foot for +2 science (a little radiation). The rover tilts as it climbs, so you can watch it work the hills.</p>
       </div></details>
       <details class="how-sec"><summary>🕹️ CONTROLS</summary><div class="how-body"><div class="how-keys">
+        <kbd>V</kbd><span>Switch between orbit view (click buildings, no doors needed) and first-person walking</span>
         <kbd>W A S D</kbd><span>Walk (first person / inside buildings)</span>
         <kbd>Shift</kbd><span>Run</span>
         <kbd>Space</kbd><span>Jump (Mars gravity is only 38% of Earth's)</span>
-        <kbd>E</kbd><span>Press a button, enter a door, claim scrap</span>
-        <kbd>V</kbd><span>Switch between orbit view and first-person walking</span>
+        <kbd>E</kbd><span>On foot only: enter a door when you stand in front of it, press a wall button within about 3 m, claim scrap</span>
         <kbd>Q</kbd><span>Exit the building you are in</span>
-        <kbd>Mouse</kbd><span>Look around (click the screen to lock the mouse; Esc releases it)</span>
+        <kbd>Mouse</kbd><span>Look around (click the screen to lock the mouse; Esc releases it). Buttons only react when you are close.</span>
       </div></div></details>
-      <details class="how-sec"><summary>⚠️ FORECAST &amp; SURPRISES</summary><div class="how-body">
-        <p><b>Weather days:</b> a solar flare or a dust storm fills a whole day. Some warn you a sol ahead on their own; the Comms <i>Weather Outlook</i> finds the rest. Prepare on the <b>day before</b>, because the damage lands at dawn (dust) or during the day (flare).</p><p><b>Every building has a prep button:</b> Habitat <i>Prepare Storm Shelter</i> (flare) or <i>Scrub Air Filters</i> (dust), Solar <i>Stow Panels</i>, Lab <i>Secure Instruments</i>, Silo <i>Cover Crops</i>, Comms <i>Stow Dish</i>. Each costs little power. A building you did not prepare is damaged: instrument calibration, crop health and dish alignment drop sharply, panels get scratched or dirty, and an unsheltered crew takes a big radiation dose.</p><p><b>Evening decisions:</b> every sol ends with one choice between three plans (safe, balanced or bold). Bold plans can pay off or backfire.</p>
+      <details class="how-sec"><summary>⚠️ WEATHER, SHELTER &amp; SURPRISES</summary><div class="how-body">
+        <p><b>Weather days:</b> a solar flare or a dust storm fills a whole day. Some warn you a sol ahead; the Comms <i>Weather Outlook</i> finds the rest. Prepare on the <b>day before</b>, because dust hits at dawn and a flare during the day. On the day itself you play normally, there is no evening decision, and the Results card tells you what the weather did.</p>
+        <p><b>Every building has a prep button:</b> Habitat <i>Prepare Storm Shelter</i> (flare) or <i>Scrub Air Filters</i> (dust), Solar <i>Stow Panels</i>, Lab <i>Secure Instruments</i>, Silo <i>Cover Crops</i>, Comms <i>Stow Dish</i>, and the rover can be covered. A building you did not prepare is damaged: calibration, crop health and dish alignment drop, panels get scratched or dirty, and an unsheltered crew takes a big radiation dose. Sheltering the crew on the day itself keeps the dose small but locks outside work.</p>
+        <p><b>Great Dust Storm:</b> it starts on Sol 17 and lasts 4 sols (not in Story Mode). Power is very low, and surprise crises pop up on their own while you work, 1 or 2 a sol. Take a moment to answer each.</p>
+      </div></details>
+      <details class="how-sec"><summary>👀 WHAT YOU SEE ON THE BASE</summary><div class="how-body"><div class="how-grid">
+        <div class="how-item" style="border-color:#38bdf8"><b>Cyan dome</b><small>That building is protected (you prepared it). The Habitat gets one while the crew shelters.</small></div>
+        <div class="how-item" style="border-color:#f87171"><b>Red shimmer</b><small>On a flare or dust day: this building is exposed and will be damaged.</small></div>
+        <div class="how-item" style="border-color:#fdba74"><b>Blowing dust / yellow sparks</b><small>A dust storm or a flare's radiation is hitting the base. The crew vanishes from outside when they shelter.</small></div>
+        <div class="how-item" style="border-color:#fbbf24"><b>Dusty solar panels</b><small>The panels turn tan as cleanliness drops. Brush them to see them go blue again.</small></div>
+        <div class="how-item" style="border-color:#818cf8"><b>Wobbly dish</b><small>When the Comms Dish alignment is low it wanders. Realign it and it locks on Earth.</small></div>
+        <div class="how-item" style="border-color:#4ade80"><b>Pulses</b><small>A green ring shows an action worked on that building, a cyan ring shows protection absorbed a hit, a red ring shows damage.</small></div>
+      </div></div></details>
+      <details class="how-sec story-only"><summary>🧭 STORY MODE</summary><div class="how-body">
+        <p>There is no sol limit and no science quota. Optionally pick goals on the home screen and watch them in the panel on the left, or pick none and just survive as long as you can. Weather stays random forever (no Great Dust Storm), the game ends only when the crew loses, and your best run is saved on this device.</p>
       </div></details>
       <p style="color:#94a3b8;font-size:0.78rem;margin:0.8rem 0 1.1rem;"><b>Data sources:</b> archived solar flare dates from NASA DONKI (not live); radiation from Curiosity RAD; dust storms, ice, soil and relay facts from NASA Phoenix, Opportunity, InSight, Ingenuity and Perseverance mission archives.</p>
       <div style="text-align:center;"><button type="button" class="primary-cta" id="brief-close">Got It &#9654;</button></div>
@@ -839,7 +858,7 @@ body:not(.kids) #kids{display:none!important}
   var home=document.getElementById('home'), launched=false;
   var GOALS=[['sol10','Survive to Sol 10'],['sol20','Survive to Sol 20'],['sol40','Survive to Sol 40'],['upg','Fully upgrade one building'],['up5','Upgrade all 5 buildings'],['sci100','Collect 100 science'],['flare3','Ride out 3 solar flares'],['rover5','Finish 5 rover trips'],['low','Reach Sol 15 with radiation under 25%']];
   var list=document.getElementById('hm-goal-list');
-  list.innerHTML=GOALS.map(function(g,i){return '<label><input type="checkbox" value="'+g[0]+'"'+(i<2?' checked':'')+'> '+g[1]+'</label>';}).join('');
+  list.innerHTML=GOALS.map(function(g,i){return '<label><input type="checkbox" value="'+g[0]+'"'+''+'> '+g[1]+'</label>';}).join('');
   function launch(mode){
     if(launched) return; launched=true; home.style.display='none';
     if(mode==='story'){ window.__storyGoals=[].slice.call(list.querySelectorAll('input:checked')).map(function(x){return x.value;}); }
@@ -1244,7 +1263,7 @@ body:not(.kids) #kids{display:none!important}
     addBox(habGroup, 2.3, 0.65, 3.1, -5.6, 2.95, -2.9, 0x60a5fa);
     for (const vx of [-3.3, -1.6]) addCyl(habGroup, 0.55, 0.68, 0.45, vx, 2.85, -3.1, 0x93c5fd);
     for (let w = 0; w < 3; w++) addBox(habGroup, 0.95, 0.55, 0.1, -1.5 + w * 1.65, 1.55, -1.08, 0xfef08a, { emissive: 0xfef08a, emInt: 0.7 });
-    addBox(habGroup, 1.15, 1.65, 0.14, -3.4, 1.1, -1.08, 0x38bdf8, { emissive: 0x0284c7, emInt: 0.8 });
+    (window.__doorVis = window.__doorVis || []).push(addBox(habGroup, 1.15, 1.65, 0.14, -3.4, 1.1, -1.08, 0x38bdf8, { emissive: 0x0284c7, emInt: 0.8 }));
     habGroup.position.set(LAYOUT.habitation[0], 0, LAYOUT.habitation[1]);
     baseGroup.add(habGroup);
     registerFacility('habitation', 'HABITATION MODULE', [9.8, 3.2, 3.8], [-2.2, 1.7, -2.9], habGroup);
@@ -1637,18 +1656,18 @@ body:not(.kids) #kids{display:none!important}
               state.lastWallMessage = 'STORM SHELTER PREPARED: tomorrow the crew goes into lockdown behind thick water & regolith walls.';
               logEvent('Prepared the storm shelter for tomorrow\'s flare.', 'Real Mars crews shelter behind regolith (soil) or water walls because Mars has no global magnetic field.');
             } else {
-              state.sheltered = true;
+              state.sheltered = true; try { window.__fxPulse('habitation', 'shield'); } catch (_) {}
               state.lastWallMessage = 'STORM SHELTER ENGAGED: Crew protected behind thick water & regolith walls.';
               logEvent('Crew is sheltering in the shielded core today.', 'Real Mars crews shelter behind regolith (soil) or water walls because Mars has no global magnetic field.');
             }
           }
         });
         createPhysicalWallButton({
-          x: 4.2, y: 0, z: -5.55, label: 'CREW MOVIE NIGHT', costText: '-1 kW',
-          subText: 'Boosts Crew Morale by +20%', accentHex: 0xa78bfa,
-          getStatus: () => ({ disabled: state.power < 1, done: !!state.used.movie }),
+          x: 4.2, y: 0, z: -5.55, label: 'CREW MOVIE NIGHT', costText: '-1 kW, -3 food',
+          subText: 'Boosts Crew Morale by +20%. Movie snacks use up 3% of the food.', accentHex: 0xa78bfa,
+          getStatus: () => ({ disabled: state.power < 1 || state.food < 10, done: !!state.used.movie }),
           onPress: () => {
-            state.used.movie = true; state.power -= 1; state.bs.morale = Math.min(100, state.bs.morale + 20);
+            state.used.movie = true; state.power -= 1; state.food = Math.max(0, state.food - 3); state.bs.morale = Math.min(100, state.bs.morale + 20);
             state.lastWallMessage = 'CREW MOVIE NIGHT: Crew Morale jumped +20%! High morale keeps science output at 100%.';
             logEvent('Movie night! The crew is happier.');
           }
@@ -1692,13 +1711,13 @@ body:not(.kids) #kids{display:none!important}
           }
         });
         createPhysicalWallButton({
-          x: -1.5, y: 0, z: -5.55, label: 'BRUSH DUST OFF PANELS', costText: '-1 Scrap',
-          subText: 'Restores 100% cleanliness & +2 kW' + noOutside(), accentHex: 0x34d399,
-          getStatus: () => ({ disabled: state.scrap < 1 || state.sheltered, done: !!state.used.brush }),
+          x: -1.5, y: 0, z: -5.55, label: 'BRUSH DUST OFF PANELS', costText: '-1 Scrap, -1 kW',
+          subText: 'Restores 100% cleanliness (a full reset, worth several kW over the next sols)' + noOutside(), accentHex: 0x34d399,
+          getStatus: () => ({ disabled: state.scrap < 1 || state.power < 1 || state.sheltered, done: !!state.used.brush }),
           onPress: () => {
-            state.used.brush = true; state.scrap -= 1; state.power += 2; state.bs.clean = 100;
-            state.lastWallMessage = 'SOLAR ARRAY BRUSHED CLEAN: Panel cleanliness at 100% and +2 kW added now.';
-            logEvent('Dust brushed off: +2 kW.');
+            state.used.brush = true; state.scrap -= 1; state.power -= 1; state.bs.clean = 100;
+            state.lastWallMessage = 'SOLAR ARRAY BRUSHED CLEAN: Panel cleanliness at 100%. Clean panels make more power every sol.';
+            logEvent('Dust brushed off: panels back to 100% clean.');
           }
         });
         createPhysicalWallButton({
@@ -1833,11 +1852,11 @@ body:not(.kids) #kids{display:none!important}
         });
         createPhysicalWallButton({
           x: -1.4, y: 0, z: -5.55, label: 'TEND & MIST CROPS', costText: '-1 kW',
-          subText: 'Waters & prunes plants (+30% Crop Health, +25% Water)', accentHex: 0x22d3ee,
+          subText: 'Waters & prunes plants (+30% Crop Health, +10% Water)', accentHex: 0x22d3ee,
           getStatus: () => ({ disabled: state.power < 1, done: !!state.used.tend }),
           onPress: () => {
             state.used.tend = true; state.power -= 1;
-            state.bs.crop = Math.min(100, state.bs.crop + 30); state.bs.water = Math.min(100, state.bs.water + 25);
+            state.bs.crop = Math.min(100, state.bs.crop + 30); state.bs.water = Math.min(100, state.bs.water + 10);
             state.lastWallMessage = `CROPS TENDED: Crop Health boosted to ${Math.round(state.bs.crop)}%.`;
             logEvent('Crops tended and healthy.');
           }
@@ -1878,15 +1897,14 @@ body:not(.kids) #kids{display:none!important}
 
         createPhysicalWallButton({
           x: -3.2, y: 0, z: -5.55, label: 'TRANSMIT SCIENCE TO EARTH', costText: '-3 kW',
-          subText: '', subFn: () => `Beams telemetry to DSN (+${sciGain(6, 'align') + sciGain(COM_B[state.levels.comms - 1], 'align')} Science, +1 Scrap)${statNote('align')}` + noOutside(), accentHex: 0x38bdf8,
+          subText: '', subFn: () => `Beams telemetry to DSN (+${sciGain(7, 'align') + sciGain(COM_B[state.levels.comms - 1], 'align')} Science)${statNote('align')}` + noOutside(), accentHex: 0x38bdf8,
           getStatus: () => ({ disabled: state.power < 3 || state.sheltered || state.labsOff, done: !!state.used.comms }),
           onPress: () => {
             state.used.comms = true; state.power -= 3;
-            const gained = sciGain(6, 'align');
+            const gained = sciGain(7, 'align');
             state.science = Math.min(sciCap(), state.science + gained);
-            state.scrap += 1;
             applyLevelBonus('comms');
-            state.lastWallMessage = `DSN PACKET TRANSMITTED: +${gained} Science & +1 Scrap confirmed (3–22 min Earth light-delay).`;
+            state.lastWallMessage = `DSN PACKET TRANSMITTED: +${gained} Science confirmed (3–22 min Earth light-delay).`;
             logEvent('Packet sent. Earth replies in minutes, not seconds!');
           }
         });
@@ -2408,7 +2426,7 @@ body:not(.kids) #kids{display:none!important}
       {
         badge: 'STEP 3 OF 3 // CONTROL PANELS & 3D INTERIORS',
         title: 'CLICK A BUILDING, OR WALK IN',
-        text: 'Click any building to open its control panel and pick actions. Or press V for first person, walk to a door, press E, and use the physical wall buttons inside. WASD + Spacebar to move and jump!'
+        text: 'Click any building to open its control panel and pick actions, or press V to walk the base in first person: stand at a door and press E, then walk up to a wall button inside. Buttons only work when you are close. WASD + Space to move and jump!'
       }
     ];
 
@@ -2530,8 +2548,11 @@ body:not(.kids) #kids{display:none!important}
       const dx = fpsState.pos.x - d.hit.position.x, dz = fpsState.pos.z - d.hit.position.z, dir = d.dir || [0, 1];
       return (dx * dir[0] + dz * dir[1]) > 0.05 && Math.hypot(dx, dz) < 2.6;
     }
+    const REACH_BTN = 3.0, REACH_EXIT = 3.6;
+    function reachOf(d, far) { return state.insideBuilding ? (d && d.kind === 'exit-door' ? REACH_EXIT : REACH_BTN) : far; }
     function triggerTargetedObject(data) {
       if (!data) return;
+      if (state.insideBuilding && data.kind !== 'exit-door' && performance.now() < (window.__doorLock || 0)) return;   // the click that opened the door must not press the button behind it
       if ((data.kind === 'door' || data.kind === 'exit-door') && performance.now() < (window.__doorLock || 0)) return;   // no instant re-entry after leaving
       if (data.kind === 'door' && !doorOk(data)) { toast('🚪 Walk up to the front of the door'); return; }
       { const now = performance.now(); if (window.__ltd === data && now - (window.__lt || 0) < 300) return; window.__ltd = data; window.__lt = now; }
@@ -2556,7 +2577,7 @@ body:not(.kids) #kids{display:none!important}
         pointer.x = (e.clientX / window.innerWidth) * 2 - 1; pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
         raycaster.setFromCamera(pointer, camera);
         const dh = raycaster.intersectObjects(state.insideBuilding ? interiorInteractables : clickableZones, false);
-        if (dh.length > 0 && dh[0].distance <= 10.5) downTarget = dh[0].object.userData;
+        if (dh.length > 0 && dh[0].distance <= reachOf(dh[0].object.userData, 10.5)) downTarget = dh[0].object.userData;
       }
       const isWalkingMode = state.viewMode === 'fps' || !!state.insideBuilding;
       if (state.mode === 'game' && isWalkingMode && !isAnyModalOpen()) {
@@ -2581,7 +2602,7 @@ body:not(.kids) #kids{display:none!important}
 
       if (hoveredGroup) { setGroupHighlight(hoveredGroup, false); hoveredGroup = null; }
 
-      if (hits.length > 0 && (!state.insideBuilding || hits[0].distance <= 9.5)) {
+      if (hits.length > 0 && (!state.insideBuilding || hits[0].distance <= reachOf(hits[0].object.userData, 9.5))) {
         const data = hits[0].object.userData;
         hoveredGroup = data.visualGroup;
         setGroupHighlight(hoveredGroup, true);
@@ -2603,7 +2624,7 @@ body:not(.kids) #kids{display:none!important}
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1; pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
       const hh = raycaster.intersectObjects(state.insideBuilding ? interiorInteractables : clickableZones, false);
-      if (hh.length > 0 && hh[0].distance <= 10.5) triggerTargetedObject(hh[0].object.userData);
+      if (hh.length > 0 && hh[0].distance <= reachOf(hh[0].object.userData, 10.5)) triggerTargetedObject(hh[0].object.userData);
       else if (state.fpsTargetedObject) triggerTargetedObject(state.fpsTargetedObject);
     });
     renderer.domElement.addEventListener('pointerup', (e) => {
@@ -2623,7 +2644,7 @@ body:not(.kids) #kids{display:none!important}
       raycaster.setFromCamera(pointer, camera);
       const targets = state.insideBuilding ? interiorInteractables : worldTargets();
       const hits = raycaster.intersectObjects(targets, false);
-      if (hits.length > 0 && (!state.insideBuilding || hits[0].distance <= 10.5)) {
+      if (hits.length > 0 && (!state.insideBuilding || hits[0].distance <= reachOf(hits[0].object.userData, 10.5))) {
         triggerTargetedObject(hits[0].object.userData);
       }
     });
@@ -2732,11 +2753,56 @@ body:not(.kids) #kids{display:none!important}
       return state.sol === state.maxSols ? 'Final Sol: Decide &amp; Finish &#9654;' : `End Sol ${state.sol} &amp; Decide &#9654;`;
     }
     function wxLabel() { if (stormActive()) return '🌪 GREAT DUST STORM'; const w = state.forecast && state.forecast.type; return w === 'flare' ? '☀ SOLAR FLARE DAY' : w === 'dust' ? '🌪 DUST STORM DAY' : ''; }
+    (function wxUI() { try {
+      const st = document.createElement('style');
+      st.textContent = `#wx-banner{position:fixed;left:50%;top:92px;transform:translateX(-50%);z-index:60;max-width:min(560px,92vw);padding:10px 16px;border-radius:12px;font:600 14px/1.35 'Space Grotesk',system-ui,sans-serif;color:#fff;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.5);pointer-events:none;display:none;border:2px solid}
+#wx-banner b{display:block;font:800 16px 'Orbitron',system-ui,sans-serif;letter-spacing:.06em;margin-bottom:2px}
+#wx-banner.flare{background:rgba(120,30,10,.92);border-color:#fb923c}#wx-banner.dust{background:rgba(110,60,20,.92);border-color:#f59e0b}#wx-banner.storm{background:rgba(90,20,20,.92);border-color:#f87171}
+#wx-card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80;width:min(520px,92vw);max-height:80vh;overflow:auto;background:rgba(10,16,32,.97);border:2px solid #f59e0b;border-radius:16px;padding:18px 20px;color:#e2e8f0;font:500 15px/1.5 'Space Grotesk',system-ui,sans-serif;box-shadow:0 12px 48px rgba(0,0,0,.7);display:none}
+#wx-card h3{margin:0 0 8px;font:800 18px 'Orbitron',system-ui,sans-serif;color:#fbbf24;letter-spacing:.05em}
+#wx-card h4{margin:12px 0 4px;font:700 13px 'Orbitron',system-ui,sans-serif;color:#38bdf8;letter-spacing:.08em}
+#wx-card p{margin:0}#wx-card button{margin-top:14px;width:100%;padding:10px;border:0;border-radius:10px;background:#f59e0b;color:#111;font:800 14px 'Orbitron',system-ui,sans-serif;cursor:pointer}`;
+      document.head.appendChild(st);
+      const ban = document.createElement('div'); ban.id = 'wx-banner'; document.body.appendChild(ban);
+      const card = document.createElement('div'); card.id = 'wx-card'; document.body.appendChild(card);
+      let shown = '';
+      window.__wxBanner = () => {
+        let k = '', head = '', body = '';
+        if (state.mode === 'game' && !state.gameOver) {
+          if (stormActive()) { k = 'storm'; head = '🌪 GREAT DUST STORM'; body = 'Solar power is crushed and surprise crises pop up while you work. Keep the crew calm and the air flowing.'; }
+          else { const w = state.forecast && state.forecast.type;
+            if (w === 'flare') { k = 'flare'; head = '☀ SOLAR FLARE DAY'; body = state.sheltered ? 'Lockdown is on. The crew is sheltered, so the dose stays small. Outside work is locked.' : 'Press STORM SHELTER in the Habitat before you end the sol, or the crew takes a big radiation dose and electronics can glitch.'; }
+            else if (w === 'dust') { k = 'dust'; head = '🌪 DUST STORM DAY'; body = 'Dust blocks the Sun: power is low today. Panels left out get scratched, and rovers and gear left outside take damage.'; } }
+        }
+        const key = k + '|' + body;
+        try { const hd = document.querySelector('.top-hud'); if (hd && k) ban.style.top = Math.round(hd.getBoundingClientRect().bottom + 10) + 'px'; } catch (_) {}
+        if (key === shown) return; shown = key;
+        try { const hd = document.querySelector('.top-hud'); if (hd) ban.style.top = Math.round(hd.getBoundingClientRect().bottom + 10) + 'px'; } catch (_) {}
+        ban.style.display = k ? 'block' : 'none'; ban.className = k; ban.innerHTML = k ? `<b>${head}</b>${body}` : '';
+      };
+      card.addEventListener('click', (e) => { if (e.target && e.target.tagName === 'BUTTON') card.style.display = 'none'; });
+      window.__wxCards = (ev, endMsg, startMsg) => {
+        if (state.gameOver) return;
+        const clean = (m) => (m || '').replace(/\s+/g, ' ').trim();
+        let h = '';
+        if (ev && (ev.type === 'flare' || ev.type === 'dust') && clean(endMsg).length > 30) {
+          h += `<h3>${ev.type === 'flare' ? '☀ SOLAR FLARE DAY: RESULTS' : '🌪 DUST STORM DAY: RESULTS'}</h3><p>${clean(endMsg)}</p>`;
+        }
+        const nt = state.forecast && state.forecast.type;
+        if ((nt === 'flare' || nt === 'dust') && !stormActive() && clean(startMsg)) {
+          h += `<h4>${nt === 'flare' ? '☀ TODAY IS A FLARE DAY' : '🌪 TODAY IS A DUST STORM DAY'}</h4><p>${clean(startMsg)}</p>`;
+        }
+        if (!h) return;
+        card.innerHTML = h + '<button>GOT IT</button>'; card.style.display = 'block';
+        try { if (document.pointerLockElement) document.exitPointerLock(); } catch (_) {}
+      };
+    } catch (_) { window.__wxBanner = null; window.__wxCards = null; } })();
     function updateTopHUD() {
       try {
         const e1 = document.getElementById('hud-raw'); if (e1) e1.textContent = `${state.raw || 0}`;
         const e2 = document.getElementById('hud-samp'); if (e2) e2.textContent = `${state.samples || 0}`;
         const wx = document.getElementById('hud-wx'); if (wx) { const k = state.mode === 'game' ? wxLabel() : ''; wx.style.display = k ? '' : 'none'; wx.textContent = k; }
+        if (window.__wxBanner) window.__wxBanner();
         if (state.mode === 'game' && !state.gameOver && !state.decOpen && !crisisEl.classList.contains('active')) { const tx = solBtnText(); if (nextSolBtn.__t !== tx) { nextSolBtn.innerHTML = tx; nextSolBtn.__t = tx; } }
         if (window.__story) storyGoalsTick();
       } catch (_) {}
@@ -2823,11 +2889,11 @@ body:not(.kids) #kids{display:none!important}
     }
     // ---- storm prep: every building has a button that protects it from the next flare or dust day ----
     const PREP_NAME = { habitation: 'Habitat', research: 'Lab', silo: 'Silo', comms: 'Comms Dish' };
-    function guardNow(fid) { state.guard = state.guard || {}; state.guard[fid] = state.sol; }
+    function guardNow(fid) { state.guard = state.guard || {}; state.guard[fid] = state.sol; try { window.__fxPulse(fid, 'shield'); } catch (_) {} }
     function isGuarded(fid, W, kind) { const g = state.guard && state.guard[fid]; return g === W - 1 || (kind === 'flare' && g === W); }   // dust hits at dawn, so only the day before counts
     function weatherDamage(kind, W) {
       const bs = state.bs, hit = [], safe = [];
-      const take = (fid, fn, txt) => { if (isGuarded(fid, W, kind)) safe.push(PREP_NAME[fid]); else { fn(); hit.push(txt); } };
+      const take = (fid, fn, txt) => { if (isGuarded(fid, W, kind)) { safe.push(PREP_NAME[fid]); try { window.__fxPulse(fid, 'shield'); } catch (_) {} } else { fn(); hit.push(txt); try { window.__fxPulse(fid, 'bad'); } catch (_) {} } };
       if (kind === 'flare') {
         take('research', () => { bs.calib = Math.max(0, bs.calib - 30); }, 'Lab electronics fried (calibration -30)');
         take('silo', () => { bs.crop = Math.max(0, bs.crop - 25); }, 'crops irradiated (crop health -25)');
@@ -2903,6 +2969,7 @@ body:not(.kids) #kids{display:none!important}
       }
       if (ev.type === 'flare' || ev.type === 'dust') state.prep = null;
 
+      const __endMsg = msg;
       state.sol += 1;
       state.sheltered = false; state.earlyShelter = false;
       { const nev = stormFC(state.schedule[state.sol - 1] || { type: 'quiet' });   // the new day: is it a weather day?
@@ -2913,6 +2980,7 @@ body:not(.kids) #kids{display:none!important}
           else msg += '🌪 DUST STORM DAY: the panels were safe. ';
           msg += weatherDamage('dust', state.sol); }
         state.shelterEarly = false; }
+      const __startMsg = msg.slice(__endMsg.length);
       state.used = {};
       state.labsOff = false;
       state.dose += Math.round(0.5 + (100 - state.shield) / 50);
@@ -2939,6 +3007,7 @@ body:not(.kids) #kids{display:none!important}
 
       state.lastWallMessage = msg + forecastText(state.forecast);
       updateTopHUD();
+      try { if (window.__wxCards) window.__wxCards(ev, __endMsg, __startMsg); } catch (_) {}
       if (state.insideBuilding) updateInteriorWallScreens();
       logEvent(msg + forecastText(state.forecast), WHY[ev.type]);
 
@@ -3177,13 +3246,14 @@ body:not(.kids) #kids{display:none!important}
     // ---------------- RESEARCH CENTER ----------------
     (function detailResearch() {
       const r = researchGroup;
-      frameRect(r, -4.1, 0.98, 3.58, 0.85, 1.2, 0.06, 0.1, STEEL, 'xy');
-      addBox(r, 0.7, 1.08, 0.04, -4.1, 0.96, 3.58, 0x0f172a, { cast: false });
-      addBox(r, 0.5, 0.06, 0.05, -4.1, 1.62, 3.6, 0x22c55e, { cast: false, emissive: 0x22c55e, emInt: 1.0 });
+      const rd = new THREE.Group(); r.add(rd); (window.__doorVis = window.__doorVis || []).push(rd);
+      frameRect(rd, -4.1, 0.98, 3.58, 0.85, 1.2, 0.06, 0.1, STEEL, 'xy');
+      addBox(rd, 0.7, 1.08, 0.04, -4.1, 0.96, 3.58, 0x0f172a, { cast: false });
+      addBox(rd, 0.5, 0.06, 0.05, -4.1, 1.62, 3.6, 0x22c55e, { cast: false, emissive: 0x22c55e, emInt: 1.0 });
       for (const wx of [-4.75, -3.45]) { frameRect(r, wx, 1.1, 3.58, 0.42, 0.42, 0.045, 0.1, STEEL, 'xy'); addBox(r, 0.36, 0.36, 0.04, wx, 1.1, 3.57, 0x7dd3fc, { cast: false, emissive: 0x38bdf8, emInt: 0.6, rough: 0.1 }); }
       for (const wz of [1.0, 2.0, 3.0]) { frameRect(r, -5.18, 1.1, wz, 0.5, 0.46, 0.045, 0.1, STEEL, 'zy'); addBox(r, 0.04, 0.4, 0.44, -5.17, 1.1, wz, 0x7dd3fc, { cast: false, emissive: 0x38bdf8, emInt: 0.6, rough: 0.1 }); }
       addBox(r, 2.2, 0.08, 3.2, -4.1, 1.72, 2.0, 0xa16207, { cast: false, metal: 0.6 });
-      addBox(r, 2.14, 0.1, 0.1, -4.1, 0.38, 3.56, 0x111827, { cast: false });
+      addBox(rd, 2.14, 0.1, 0.1, -4.1, 0.38, 3.56, 0x111827, { cast: false });
       // telescope dome
       addCyl(r, 0.55, 0.55, 0.1, -4.1, 2.06, 1.4, 0x64748b, { seg: 28 });
       halfDome(r, 0.5, -4.1, 2.11, 1.4, 0xf1f5f9, { metal: 0.4, rough: 0.25 });
@@ -3213,9 +3283,10 @@ body:not(.kids) #kids{display:none!important}
       }
       for (let i = 0; i < 9; i++) addBox(s, 0.42, 0.14, 0.05, 3.65 + i * 0.42, 0.37, 3.83, i % 2 ? 0x111827 : HAZ, { cast: false });
       // roller door on west face
-      addBox(s, 0.1, 1.55, 1.5, 3.48, 1.05, 2.85, 0x64748b, { cast: false, metal: 0.6 });
-      for (let i = 0; i < 8; i++) addBox(s, 0.05, 0.03, 1.5, 3.42, 0.4 + i * 0.19, 2.85, 0x334155, { cast: false });
-      frameRect(s, 3.42, 1.05, 2.85, 1.6, 1.62, 0.08, 0.1, STEEL, 'zy');
+      const sd = new THREE.Group(); s.add(sd); (window.__doorVis = window.__doorVis || []).push(sd);
+      addBox(sd, 0.1, 1.55, 1.5, 3.48, 1.05, 2.85, 0x64748b, { cast: false, metal: 0.6 });
+      for (let i = 0; i < 8; i++) addBox(sd, 0.05, 0.03, 1.5, 3.42, 0.4 + i * 0.19, 2.85, 0x334155, { cast: false });
+      frameRect(sd, 3.42, 1.05, 2.85, 1.6, 1.62, 0.08, 0.1, STEEL, 'zy');
       // corner pillars
       for (const [px, pz] of [[3.5, -1.0], [7.3, -1.0], [3.5, 3.8], [7.3, 3.8]]) addBox(s, 0.16, 2.12, 0.16, px, 1.3, pz, 0x64748b, { cast: false, metal: 0.7 });
       addBox(s, 3.9, 0.08, 4.9, 5.4, 2.38, 1.4, 0x64748b, { cast: false });
@@ -3274,7 +3345,7 @@ body:not(.kids) #kids{display:none!important}
     })();
 
     function updateDetails(t) {
-      if (DET.dishAz) { DET.dishAz.rotation.y = Math.sin(t * 0.25) * 1.1; DET.dishEl.rotation.x = 0.85 + Math.sin(t * 0.35) * 0.12; }
+      if (DET.dishAz) { { const al = state.bs ? state.bs.align / 100 : 0.5, amp = 0.08 + 1.0 * (1 - al); DET.dishAz.rotation.y = 0.6 + Math.sin(t * 0.25) * amp; DET.dishEl.rotation.x = 0.85 + Math.sin(t * 0.35) * (0.04 + 0.2 * (1 - al)); } }
       DET.cups.forEach((g, i) => { g.rotation.y = t * (3 + i); });
       DET.beacons.forEach((b, i) => { b.material.emissiveIntensity = ((t * 1.3 + i * 0.37) % 1) < 0.18 ? 1.6 : 0.12; });
     }
@@ -3601,7 +3672,7 @@ body:not(.kids) #kids{display:none!important}
       };
       const busy = !!ex || !!state.rover.broken, noPow = state.power < roverCost();
       mk('🚙 Send the rover here',
-        state.rover.broken ? '🔧 The rover is broken. Repair it in the Rover panel (2 scrap) first.' : busy ? `Rover is already on a trip to ${ex.site.name}.` : (noPow ? `Needs ${roverCost()} kW today (not enough!)` : `-${roverCost()} kW · back in ${tripDays(s)} sols with about +${reward} science${first && s.scrap ? ` and +${s.scrap} scrap` : ''}${first ? ' (first-visit bonus!)' : ' (smaller reward: already surveyed)'}`),
+        state.rover.broken ? '🔧 The rover is broken. Repair it in the Rover panel (3 scrap) first.' : busy ? `Rover is already on a trip to ${ex.site.name}.` : (noPow ? `Needs ${roverCost()} kW today (not enough!)` : `-${roverCost()} kW · back in ${tripDays(s)} sols with about +${reward} science${first && s.scrap ? ` and +${s.scrap} scrap` : ''}${first ? ' (first-visit bonus!)' : ' (smaller reward: already surveyed)'}`),
         !busy && !noPow, () => launchRover(s));
       const near = state.viewMode === 'fps' && !state.insideBuilding && Math.hypot(fpsState.pos.x - s.x, fpsState.pos.z - s.z) < 9;
       const doneFoot = !!(state.footDone && state.footDone[s.id] === state.sol);
@@ -3641,7 +3712,7 @@ body:not(.kids) #kids{display:none!important}
       state.expedition = null;
       mcEvent('rover');
       if (ex.damaged) state.rover.broken = true;
-      const txt0 = ex.damaged ? ' 🔧 It broke down on the way and needs repairs (2 scrap) before the next trip.' : '';
+      const txt0 = ex.damaged ? ' 🔧 It broke down on the way and needs repairs (3 scrap) before the next trip.' : '';
       const txt = sci || scr ? `🚙 Rover is back from the ${s.name}${ex.damaged ? ' (damaged, some samples lost)' : ''}: ${sci} science of samples to analyze in the Research Lab${scr ? `, +${scr} raw scrap` : ''}!` : '🚙 Rover is back at base (no samples this time).';
       state.lastWallMessage = txt + txt0; logEvent(txt + txt0, s.fact); toast(txt + txt0); SFX.upgrade();
       updateTopHUD(); recordHist();
@@ -3708,6 +3779,15 @@ body:not(.kids) #kids{display:none!important}
       }
       rv.x = nx; rv.z = nz;
       rover.position.set(nx, terrainH(nx, nz) + 0.15, nz);
+      { // pitch (nose up/down) and roll (side to side) follow the ground under the wheels
+        const yaw = rover.rotation.y, fx = Math.cos(yaw), fz = -Math.sin(yaw), sx = Math.sin(yaw), sz = Math.cos(yaw), L = 0.95 * ROVER_SCALE, W = 0.7 * ROVER_SCALE;
+        const hF = terrainH(nx + fx * L, nz + fz * L), hB = terrainH(nx - fx * L, nz - fz * L), hR = terrainH(nx + sx * W, nz + sz * W), hL = terrainH(nx - sx * W, nz - sz * W);
+        const tp = Math.max(-0.55, Math.min(0.55, Math.atan2(hF - hB, 2 * L))), tr = Math.max(-0.45, Math.min(0.45, -Math.atan2(hR - hL, 2 * W)));
+        rover.rotation.order = 'YZX';
+        const k = Math.min(1, dt * 7);
+        rover.rotation.z += (tp - rover.rotation.z) * k; rover.rotation.x += (tr - rover.rotation.x) * k;
+        rover.position.y = (hF + hB + hR + hL) / 4 + 0.15;
+      }
       roverWarn.visible = !!state.rover.broken && (Math.floor(t * 3) % 2 === 0);
     }
 
@@ -3807,6 +3887,7 @@ body:not(.kids) #kids{display:none!important}
     function afterAction(fid, unit, opts) {
       if (opts.isSwitch) return;
       state.stats.actions++; state.acted = true;
+      try { window.__fxPulse(fid, 'good'); } catch (_) {}
       { const EV = { 'TRANSMIT SCIENCE TO EARTH': 'transmit', 'RUN LASER SPECTROMETER': 'spectro', 'HARVEST HYDROPONIC CROPS': 'harvest' }; if (opts.label && EV[opts.label]) mcEvent(EV[opts.label]); }
       if (FAC_IDS.includes(fid)) { sendCrewExterior(fid); if (unit) sendCrewInterior(unit); toast(`👩‍🚀 Crew heading to the ${MODNAME[fid]}`); }
     }
@@ -3833,7 +3914,7 @@ body:not(.kids) #kids{display:none!important}
       if (!ex && !state.rover.broken && ((ev && ev.type === 'flare') || dusty)) {   // the rover parked at base is NOT safe either
         const kind = dusty ? 'dust' : 'flare', W = dusty ? state.sol : state.sol - 1;
         if (isGuarded('rover', W, kind)) m += '🚙 The covered rover rode out the weather safely. ';
-        else if (Math.random() < roverRisk()) { state.rover.broken = true; m += '⚠️ The rover was parked in the open and the storm broke it. Repair it in the Rover panel (2 scrap). '; }
+        else if (Math.random() < roverRisk()) { state.rover.broken = true; m += '⚠️ The rover was parked in the open and the storm broke it. Repair it in the Rover panel (3 scrap). '; }
         else m += '🚙 The uncovered rover got lucky and came through the weather. ';
       }
       if (ex) {
@@ -3877,12 +3958,12 @@ body:not(.kids) #kids{display:none!important}
       }
       const B = (o) => createPhysicalWallButton(Object.assign({ y: 0, rotY: Math.PI, z: 5.55, accentHex: 0xfbbf24 }, o));
       // ---- v13: new actions that spend each building's own stat, plus multi-condition "power" actions ----
-      if (id === 'habitation') B({ label: 'EXTRA WORK SHIFT', costText: '-12 morale', subText: 'The crew works overtime: +3 kW today, but crew morale drops 12. Needs morale of 45 or more.', accentHex: 0xa78bfa,
-        getStatus: () => ({ disabled: state.bs.morale < 45, done: !!state.used.shift }),
-        onPress: () => { use('shift'); state.bs.morale = Math.max(0, state.bs.morale - 12); state.power += 3; done('EXTRA SHIFT: +3 kW today, morale -12%.', 'The crew worked an extra shift (+3 kW, morale -12).'); } });
-      if (id === 'solar') B({ label: 'OVERCLOCK INVERTERS', costText: '-1 kW, -15 clean', subText: 'Push the inverters hard: +4 kW right now, but the panels get 15% dirtier. Needs deployed panels that are at least 60% clean.', accentHex: 0xfacc15,
-        getStatus: () => ({ disabled: !state.panelsDeployed || state.bs.clean < 60 || state.power < 1, done: !!state.used.oc }),
-        onPress: () => { use('oc'); state.power += 3; state.bs.clean = Math.max(0, state.bs.clean - 15); done('INVERTERS OVERCLOCKED: +4 kW now (net +3), panels -15% clean.', 'Overclocked the inverters for a power burst.'); } });
+      if (id === 'habitation') B({ label: 'EXTRA WORK SHIFT', costText: '-25 morale', subText: 'The crew works overtime: +3 kW today, but crew morale drops 25. Needs morale of 55 or more.', accentHex: 0xa78bfa,
+        getStatus: () => ({ disabled: state.bs.morale < 55, done: !!state.used.shift }),
+        onPress: () => { use('shift'); state.bs.morale = Math.max(0, state.bs.morale - 25); state.power += 3; done('EXTRA SHIFT: +3 kW today, morale -25%.', 'The crew worked an extra shift (+3 kW, morale -25).'); } });
+      if (id === 'solar') B({ label: 'OVERCLOCK INVERTERS', costText: '-2 kW, -25 clean', subText: 'Push the inverters hard: +4 kW right now (net +2), but the panels get 25% dirtier, which costs power every sol until cleaned. Needs deployed panels that are at least 70% clean.', accentHex: 0xfacc15,
+        getStatus: () => ({ disabled: !state.panelsDeployed || state.bs.clean < 70 || state.power < 2, done: !!state.used.oc }),
+        onPress: () => { use('oc'); state.power += 2; state.bs.clean = Math.max(0, state.bs.clean - 25); done('INVERTERS OVERCLOCKED: +4 kW now (net +2), panels -25% clean.', 'Overclocked the inverters for a power burst.'); } });
       if (id === 'research') {
         B({ label: 'CORE DRILL SAMPLE', costText: '-2 kW, -8 calib', subText: 'Drill a fresh rock core: +' + '2 rock samples (+1 at Lab Lv 3+). Wears the instruments by 8%. Needs calibration of 40+.' + noOutside(), accentHex: 0xfb923c,
           getStatus: () => ({ disabled: state.power < 2 || state.bs.calib < 40 || state.sheltered || state.labsOff, done: !!state.used.core }),
@@ -3892,9 +3973,9 @@ body:not(.kids) #kids{display:none!important}
           onPress: () => { use('deep'); state.power -= 3; state.scrap -= 1; state.samples -= 6; const g = sciGain(15, 'calib'); state.science = Math.min(sciCap(), state.science + g); state.stats.roverSci += g; done(`DEEP ANALYSIS COMPLETE: +${g} science from 6 rock samples.`, 'Deep rock analysis: +' + g + ' science.'); } });
       }
       if (id === 'silo') {
-        B({ label: 'HARVEST FEAST', costText: '-2 kW, -12 crop, -8 water', subText: '', subFn: () => `Pick everything that is ripe: +${Math.round(14 * foodMul())}% food and +8 morale. Uses up 12 crop health and 8 water. Needs crop 50+ and water 30+.`, accentHex: 0x34d399,
+        B({ label: 'HARVEST FEAST', costText: '-2 kW, -15 crop, -10 water', subText: '', subFn: () => `Pick everything that is ripe: +${Math.round(11 * foodMul())}% food and +6 morale. Uses up 15 crop health and 10 water. Needs crop 50+ and water 30+.`, accentHex: 0x34d399,
           getStatus: () => ({ disabled: state.power < 2 || state.bs.crop < 50 || state.bs.water < 30, done: !!state.used.feast }),
-          onPress: () => { use('feast'); state.power -= 2; state.bs.crop = Math.max(0, state.bs.crop - 12); state.bs.water = Math.max(0, state.bs.water - 8); const f = Math.round(14 * foodMul()); state.food = Math.min(100, state.food + f); state.bs.morale = Math.min(100, state.bs.morale + 8); done(`FEAST: +${f}% food, +8 morale.`, 'Held a harvest feast.'); } });
+          onPress: () => { use('feast'); state.power -= 2; state.bs.crop = Math.max(0, state.bs.crop - 15); state.bs.water = Math.max(0, state.bs.water - 10); const f = Math.round(11 * foodMul()); state.food = Math.min(100, state.food + f); state.bs.morale = Math.min(100, state.bs.morale + 6); done(`FEAST: +${f}% food, +6 morale.`, 'Held a harvest feast.'); } });
         B({ label: 'PROCESS RAW SCRAP', costText: '-1 kW', subText: '', subFn: () => `Smelt up to 3 raw scrap into usable scrap. You have ${state.raw || 0} raw. Raw scrap cannot be used for upgrades.`, accentHex: 0xfb923c,
           getStatus: () => ({ disabled: (state.raw || 0) < 1 || state.power < 1, done: false }),
           onPress: () => { const n = Math.min(3, state.raw || 0); state.power -= 1; state.raw -= n; state.scrap += n; done(`SCRAP PROCESSED: ${n} raw -> ${n} usable scrap (${state.scrap} scrap, ${state.raw} raw left).`, 'Processed ' + n + ' raw scrap.'); } });
@@ -3928,9 +4009,9 @@ body:not(.kids) #kids{display:none!important}
       if (id === 'solar') B({ label: 'SHAKE PANELS CLEAN', costText: '-1 kW', subText: 'A quick vibration pass knocks loose dust: Panel Cleanliness +25%. Cleaner panels make more power every sol (free, but not as good as brushing).', accentHex: 0x34d399,
         getStatus: () => ({ disabled: state.power < 1 || state.sheltered, done: !!state.used.shake }),
         onPress: () => { use('shake'); state.power -= 1; state.bs.clean = Math.min(100, state.bs.clean + 25); done('PANELS SHAKEN: Cleanliness +25%.', 'Shook dust off the panels: cleanliness +25%.'); } });
-      if (id === 'silo') B({ label: 'MELT ICE FOR WATER', costText: '-2 kW', subText: 'Melt ice from the regolith: Water Supply +35%. Dry beds give small harvests and thirsty crews lose air and morale.', accentHex: 0x22d3ee,
+      if (id === 'silo') B({ label: 'MELT ICE FOR WATER', costText: '-2 kW', subText: 'Melt ice from the regolith: Water Supply +40%. Dry beds give small harvests and thirsty crews lose air and morale.', accentHex: 0x22d3ee,
         getStatus: () => ({ disabled: state.power < 2, done: !!state.used.ice }),
-        onPress: () => { use('ice'); state.power -= 2; state.bs.water = Math.min(100, state.bs.water + 35); done('ICE MELTED: Water Supply +35%.', 'Melted ice: water +35%.'); } });
+        onPress: () => { use('ice'); state.power -= 2; state.bs.water = Math.min(100, state.bs.water + 40); done('ICE MELTED: Water Supply +40%.', 'Melted ice: water +40%.'); } });
       if (id === 'solar') {
         B({ x: -3.6, label: 'BUILD EXTRA PANEL WING', labelFn: () => `EXTRA PANEL WING (${state.wings}/3)`, costText: '-3 Scrap', subText: 'Bolt scrap-built panels onto the array: +1 kW maximum power forever (up to 3 wings).',
           getStatus: () => ({ disabled: state.scrap < 3 || state.wings >= 3, done: !!state.used.wing }),
@@ -4259,7 +4340,7 @@ body:not(.kids) #kids{display:none!important}
     const tripDays = (s) => Math.max(1, s.days - state.rover.drive);
     const RISK = [0.4, 0.3, 0.2];
     const roverRisk = () => Math.max(0.1, RISK[state.rover.armor] * (state.rover.shell ? 0.5 : 1));   // never zero: a storm can always hurt the rover
-    const roverCost = () => (state.rover.charger ? 1 : 2);
+    const roverCost = () => (state.rover.charger ? 2 : 3);
     const roverReward = (s) => Math.round((!state.surveyed[s.id] ? s.sci : Math.ceil(s.sci * 0.4)) * (1 + 0.25 * state.rover.drill + 0.3 * (state.rover.cargo || 0)));
     function recallRover() {
       const ex = state.expedition; if (!ex || ex.phase === 'back') return;
@@ -4270,7 +4351,7 @@ body:not(.kids) #kids{display:none!important}
     }
     function roverStatusText() {
       const ex = state.expedition;
-      if (!ex) return state.rover.broken ? '🔧 BROKEN. The rover sits at base with a red warning light. Repair it (2 scrap) to use it again.' : '🏠 At base, waiting for orders.';
+      if (!ex) return state.rover.broken ? '🔧 BROKEN. The rover sits at base with a red warning light. Repair it (3 scrap) to use it again.' : '🏠 At base, waiting for orders.';
       const dmg = ex.damaged ? ' ⚠️ Damaged (1 sol late, 30% of samples lost, and it will need repairs).' : '';
       if (ex.phase === 'out') return `🛣️ Driving to the ${ex.site.name}. Due back on Sol ${ex.returnSol}.${dmg}`;
       if (ex.phase === 'there') return `🔭 Exploring the ${ex.site.name}. Due back on Sol ${ex.returnSol}.${dmg}`;
@@ -4286,28 +4367,28 @@ body:not(.kids) #kids{display:none!important}
       const card = (t, s, attr, label, on) => `<div class="rv-card"><div><b>${t}</b><small>${s}</small></div><button type="button" class="chip ${on ? 'on' : ''}" ${attr} ${on ? '' : 'disabled'}>${label}</button></div>`;
       const covered = !!(state.guard && state.guard.rover === state.sol);
       let h = sec('🔧 ROVER JOBS (while it is at base)');
-      h += card('🛡 Cover the rover', covered ? 'Covered: it is protected from tomorrow\'s flare or dust storm.' : 'STORM PREP: tarp it and park it. Do this the day before a flare or dust storm. An uncovered rover can break in any storm.', 'data-cover="1"', covered ? 'Covered' : 'Cover · −1 kW', !covered && !ex && state.power >= 1);
-      h += card('🔩 Fetch scrap', `The rover brings back up to 2 pieces of raw scrap from the map (${scrapPickups.length} out there).`, 'data-fetch="1"', state.used.rvfetch ? 'Done today' : 'Fetch · −1 kW', home && !state.used.rvfetch && !state.sheltered && state.power >= 1 && scrapPickups.length > 0);
-      h += card('🧹 Sweep the panels', 'The rover brushes the solar array: +25% panel cleanliness.', 'data-brush="1"', state.used.rvbrush ? 'Done today' : 'Sweep · −1 kW', home && !state.used.rvbrush && !state.sheltered && state.power >= 1);
+      h += card('🛡 Cover the rover', covered ? 'Covered: it is protected from tomorrow\'s flare or dust storm.' : 'STORM PREP: tarp it and park it. Do this the day before a flare or dust storm. An uncovered rover can break in any storm.', 'data-cover="1"', covered ? 'Covered' : 'Cover · −2 kW', !covered && !ex && state.power >= 2);
+      h += card('🔩 Fetch scrap', `The rover brings back up to 2 pieces of raw scrap from the map (${scrapPickups.length} out there).`, 'data-fetch="1"', state.used.rvfetch ? 'Done today' : 'Fetch · −3 kW', home && !state.used.rvfetch && !state.sheltered && state.power >= 3 && scrapPickups.length > 0);
+      h += card('🧹 Sweep the panels', 'The rover brushes the solar array: +25% panel cleanliness.', 'data-brush="1"', state.used.rvbrush ? 'Done today' : 'Sweep · −2 kW', home && !state.used.rvbrush && !state.sheltered && state.power >= 2);
       h += sec('🧰 ROVER MODULES');
       const mod = (key, t, s, cost) => card(t, s, `data-mod="${key}"`, r[key] ? 'Installed' : (state.scrap >= cost ? `Install · −${cost} scrap` : `Need ${cost} scrap`), !r[key] && state.scrap >= cost);
-      h += mod('cargo', '📦 Cargo bay', 'Brings back 30% more science from every trip.', 3);
-      h += mod('charger', '🔋 Solar charger', 'Trips cost 1 kW instead of 2.', 2);
-      h += mod('shell', '🛡 Storm shell', 'Halves the chance a storm breaks it. It can never be completely safe.', 3);
+      h += mod('cargo', '📦 Cargo bay', 'Brings back 30% more science from every trip.', 4);
+      h += mod('charger', '🔋 Solar charger', 'Trips cost 2 kW instead of 3.', 3);
+      h += mod('shell', '🛡 Storm shell', 'Halves the chance a storm breaks it. It can never be completely safe.', 4);
       return h;
     }
     function roverExtraClick(b) {
       const ex = state.expedition, r = state.rover;
-      if (b.dataset.cover) { if (!ex && state.power >= 1) { state.power -= 1; guardNow('rover'); state.acted = true; toast('🛡 Rover covered for tomorrow'); logEvent('Covered the rover against storms.'); updateTopHUD(); } return true; }
+      if (b.dataset.cover) { if (!ex && state.power >= 2) { state.power -= 2; guardNow('rover'); state.acted = true; toast('🛡 Rover covered for tomorrow'); logEvent('Covered the rover against storms.'); updateTopHUD(); } return true; }
       if (b.dataset.fetch) {
-        if (!ex && !r.broken && !state.used.rvfetch && !state.sheltered && state.power >= 1 && scrapPickups.length) {
-          state.power -= 1; state.used.rvfetch = true;
+        if (!ex && !r.broken && !state.used.rvfetch && !state.sheltered && state.power >= 3 && scrapPickups.length) {
+          state.power -= 3; state.used.rvfetch = true;
           const pick = scrapPickups.slice().sort((a, c) => Math.hypot(a.position.x - rv.x, a.position.z - rv.z) - Math.hypot(c.position.x - rv.x, c.position.z - rv.z)).slice(0, 2);
           pick.forEach((g) => claimScrap(g)); toast(`🚙 Rover fetched ${pick.length} raw scrap`); logEvent(`The rover fetched ${pick.length} raw scrap.`); updateTopHUD();
         } return true;
       }
-      if (b.dataset.brush) { if (!ex && !r.broken && !state.used.rvbrush && !state.sheltered && state.power >= 1) { state.power -= 1; state.used.rvbrush = true; state.acted = true; state.bs.clean = Math.min(100, state.bs.clean + 25); toast('🧹 Panels swept: +25% clean'); logEvent('The rover swept the solar panels.'); updateTopHUD(); } return true; }
-      if (b.dataset.mod) { const cost = { cargo: 3, charger: 2, shell: 3 }[b.dataset.mod]; if (cost && !r[b.dataset.mod] && state.scrap >= cost) { state.scrap -= cost; r[b.dataset.mod] = 1; state.acted = true; SFX.upgrade(); toast('🚙 Rover module installed'); updateTopHUD(); } return true; }
+      if (b.dataset.brush) { if (!ex && !r.broken && !state.used.rvbrush && !state.sheltered && state.power >= 2) { state.power -= 2; state.used.rvbrush = true; state.acted = true; state.bs.clean = Math.min(100, state.bs.clean + 25); toast('🧹 Panels swept: +25% clean'); logEvent('The rover swept the solar panels.'); updateTopHUD(); } return true; }
+      if (b.dataset.mod) { const cost = { cargo: 4, charger: 3, shell: 4 }[b.dataset.mod]; if (cost && !r[b.dataset.mod] && state.scrap >= cost) { state.scrap -= cost; r[b.dataset.mod] = 1; state.acted = true; SFX.upgrade(); toast('🚙 Rover module installed'); updateTopHUD(); } return true; }
       return false;
     }
     function renderRover() {
@@ -4320,7 +4401,7 @@ body:not(.kids) #kids{display:none!important}
          <div class="rv-card"><div><b>↩️ Call it home</b><small>${canRecall ? 'Brings the rover back now. Recalled while exploring = 60% of the samples.' : 'Only works while the rover is out on a trip.'}</small></div>
            <button type="button" class="chip ${canRecall ? 'on' : ''}" data-recall="1" ${canRecall ? '' : 'disabled'}>Recall</button></div>
          ${state.rover.broken ? `<div class="rv-card"><div><b>🔧 Repair the rover</b><small>It broke down on its last trip. It cannot go anywhere until it is fixed.</small></div>
-           <button type="button" class="chip ${state.scrap >= 2 && !ex ? 'on' : ''}" data-repair="1" ${state.scrap >= 2 && !ex ? '' : 'disabled'}>${state.scrap >= 2 ? 'Repair · −2 scrap' : 'Need 2 scrap'}</button></div>` : ''}
+           <button type="button" class="chip ${state.scrap >= 3 && !ex ? 'on' : ''}" data-repair="1" ${state.scrap >= 3 && !ex ? '' : 'disabled'}>${state.scrap >= 3 ? 'Repair · −3 scrap' : 'Need 3 scrap'}</button></div>` : ''}
          <div class="rv-card"><div><b>⚙️ Rover upgrade <span class="rv-lv">Lv ${lvl}/2</span></b><small>${max ? 'Fully upgraded!' : ROVER_UP[lvl].text}</small></div>
            <button type="button" class="chip ${can ? 'on' : ''}" data-up="1" ${can ? '' : 'disabled'}>${max ? 'Maxed' : (can ? `Upgrade · −${ROVER_UP[lvl].cost} scrap` : `Need ${ROVER_UP[lvl].cost} scrap`)}</button></div>
          ${roverExtraHTML()}
@@ -4333,7 +4414,7 @@ body:not(.kids) #kids{display:none!important}
       SFX.click();
       if (b.dataset.recall) recallRover();
       else if (roverExtraClick(b)) { /* handled */ }
-      else if (b.dataset.repair) { if (state.rover.broken && state.scrap >= 2 && !state.expedition) { state.scrap -= 2; state.rover.broken = false; SFX.upgrade(); toast('🔧 Rover repaired and ready to roll'); logEvent('The crew repaired the rover with spare parts.'); updateTopHUD(); } }
+      else if (b.dataset.repair) { if (state.rover.broken && state.scrap >= 3 && !state.expedition) { state.scrap -= 3; state.rover.broken = false; SFX.upgrade(); toast('🔧 Rover repaired and ready to roll'); logEvent('The crew repaired the rover with spare parts.'); updateTopHUD(); } }
       else if (b.dataset.up !== undefined) {
         const lv = state.rover.lvl, cost = ROVER_UP[Math.min(lv, 1)].cost;
         if (lv < 2 && state.scrap >= cost) {
@@ -4487,7 +4568,7 @@ body:not(.kids) #kids{display:none!important}
     function addDoorHit(id, x, y, z, w, h, d, group, dir) {
       const hit = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide }));
       hit.position.set(x, y, z);
-      hit.userData = { kind: 'door', facilityId: id, label: `🚪 ${DOOR_NAME[id]} DOOR`, subtitle: 'Click or [E] to go inside', visualGroup: group, dir: dir || [0, 1], hit };
+      hit.userData = { kind: 'door', facilityId: id, get label() { return state.viewMode === 'fps' ? `🚪 ${DOOR_NAME[id]} DOOR` : DOOR_NAME[id]; }, get subtitle() { return state.viewMode === 'fps' ? 'Walk up to the door, then press [E] or click' : 'Click to open the control panel'; }, visualGroup: group, dir: dir || [0, 1], hit };
       baseGroup.add(hit); clickableZones.push(hit);
     }
     (function huts() {
@@ -4496,34 +4577,35 @@ body:not(.kids) #kids{display:none!important}
         ry = ry || 0;
         const g = new THREE.Group(), zf = d / 2, y0 = 0.25;
         g.position.set(cx, 0, cz); g.rotation.y = ry; baseGroup.add(g);
+        const dg = new THREE.Group(); g.add(dg); (window.__doorVis = window.__doorVis || []).push(dg);
         addBox(g, w, h, d, 0, y0 + h / 2, 0, col, { metal: 0.4, rough: 0.5 });
         addBox(g, w + 0.14, 0.09, d + 0.14, 0, y0 + h + 0.045, 0, 0x475569, { metal: 0.6 });
-        addBox(g, w, 0.07, 0.07, 0, y0 + 0.35, zf + 0.01, 0x1e293b, { cast: false });
-        frameRect(g, 0, y0 + 0.78, zf + 0.03, 0.95, 1.5, 0.07, 0.1, STEEL, 'xy');
-        addBox(g, 0.8, 1.4, 0.05, 0, y0 + 0.74, zf + 0.02, 0x0f172a, { cast: false, metal: 0.5 });
-        addBox(g, 0.34, 0.3, 0.04, 0, y0 + 1.1, zf + 0.05, 0x7dd3fc, { cast: false, emissive: 0x38bdf8, emInt: 0.7 });
-        addBox(g, 0.06, 0.24, 0.05, 0.3, y0 + 0.7, zf + 0.06, 0xe2e8f0, { cast: false, metal: 0.8 });
-        addBox(g, 0.6, 0.07, 0.06, 0, y0 + 1.62, zf + 0.04, 0x22c55e, { cast: false, emissive: 0x22c55e, emInt: 1.1 });
-        for (const sx of [-1, 1]) addBox(g, 0.05, 0.9, 0.05, sx * (w / 2 - 0.05), y0 + h / 2, zf + 0.02, 0x94a3b8, { cast: false, metal: 0.7 });
+        addBox(dg, w, 0.07, 0.07, 0, y0 + 0.35, zf + 0.01, 0x1e293b, { cast: false });
+        frameRect(dg, 0, y0 + 0.78, zf + 0.03, 0.95, 1.5, 0.07, 0.1, STEEL, 'xy');
+        addBox(dg, 0.8, 1.4, 0.05, 0, y0 + 0.74, zf + 0.02, 0x0f172a, { cast: false, metal: 0.5 });
+        addBox(dg, 0.34, 0.3, 0.04, 0, y0 + 1.1, zf + 0.05, 0x7dd3fc, { cast: false, emissive: 0x38bdf8, emInt: 0.7 });
+        addBox(dg, 0.06, 0.24, 0.05, 0.3, y0 + 0.7, zf + 0.06, 0xe2e8f0, { cast: false, metal: 0.8 });
+        addBox(dg, 0.6, 0.07, 0.06, 0, y0 + 1.62, zf + 0.04, 0x22c55e, { cast: false, emissive: 0x22c55e, emInt: 1.1 });
+        for (const sx of [-1, 1]) addBox(dg, 0.05, 0.9, 0.05, sx * (w / 2 - 0.05), y0 + h / 2, zf + 0.02, 0x94a3b8, { cast: false, metal: 0.7 });
         if (id === 'solar') {   // sliding blue glass doors with hazard-striped posts
-          addBox(g, 0.86, 1.46, 0.05, 0, y0 + 0.76, zf + 0.085, 0x0b1a3a, { cast: false });
-          for (const sx of [-1, 1]) addBox(g, 0.4, 1.36, 0.05, sx * 0.21, y0 + 0.76, zf + 0.115, 0x1d4ed8, { cast: false, emissive: 0x2563eb, emInt: 0.55 });
-          for (let i = 0; i < 5; i++) for (const sx of [-1, 1]) addBox(g, 0.1, 0.17, 0.05, sx * 0.55, y0 + 0.2 + i * 0.3, zf + 0.09, i % 2 ? 0x111827 : 0xfbbf24, { cast: false });
-          for (let i = 0; i < 3; i++) addBox(g, 0.2, 0.14, 0.04, -0.3 + i * 0.3, y0 + 1.72, zf + 0.06, 0x2563eb, { cast: false, emissive: 0x1e40af, emInt: 0.7 });
+          addBox(dg, 0.86, 1.46, 0.05, 0, y0 + 0.76, zf + 0.085, 0x0b1a3a, { cast: false });
+          for (const sx of [-1, 1]) addBox(dg, 0.4, 1.36, 0.05, sx * 0.21, y0 + 0.76, zf + 0.115, 0x1d4ed8, { cast: false, emissive: 0x2563eb, emInt: 0.55 });
+          for (let i = 0; i < 5; i++) for (const sx of [-1, 1]) addBox(dg, 0.1, 0.17, 0.05, sx * 0.55, y0 + 0.2 + i * 0.3, zf + 0.09, i % 2 ? 0x111827 : 0xfbbf24, { cast: false });
+          for (let i = 0; i < 3; i++) addBox(dg, 0.2, 0.14, 0.04, -0.3 + i * 0.3, y0 + 1.72, zf + 0.06, 0x2563eb, { cast: false, emissive: 0x1e40af, emInt: 0.7 });
         } else if (id === 'silo') {   // round green hatch with a porthole, wheel and planters
-          addBox(g, 0.9, 1.5, 0.05, 0, y0 + 0.78, zf + 0.08, 0x052e16, { cast: false });
-          dmesh(g, new THREE.TorusGeometry(0.44, 0.06, 8, 24), dm(0x94a3b8, { metal: 0.8 }), 0, y0 + 0.82, zf + 0.12);
-          dmesh(g, new THREE.CircleGeometry(0.4, 24), dm(0x15803d, { metal: 0.3, em: 0x14532d, emI: 0.4 }), 0, y0 + 0.82, zf + 0.115);
-          dmesh(g, new THREE.CircleGeometry(0.15, 18), dm(0xbbf7d0, { em: 0x34d399, emI: 1 }), 0, y0 + 1.05, zf + 0.14);
-          dmesh(g, new THREE.TorusGeometry(0.12, 0.025, 6, 16), dm(0xe2e8f0, { metal: 0.8 }), 0, y0 + 0.55, zf + 0.15);
-          addBox(g, 0.34, 0.025, 0.025, 0, y0 + 0.55, zf + 0.15, 0xe2e8f0, { cast: false }); addBox(g, 0.025, 0.34, 0.025, 0, y0 + 0.55, zf + 0.15, 0xe2e8f0, { cast: false });
-          for (const sx of [-1, 1]) { addBox(g, 0.3, 0.24, 0.26, sx * 0.62, y0 + 0.12, zf + 0.15, 0x7c2d12, { cast: false }); addBox(g, 0.26, 0.22, 0.22, sx * 0.62, y0 + 0.35, zf + 0.15, 0x22c55e, { cast: false, emissive: 0x166534, emInt: 0.4 }); }
+          addBox(dg, 0.9, 1.5, 0.05, 0, y0 + 0.78, zf + 0.08, 0x052e16, { cast: false });
+          dmesh(dg, new THREE.TorusGeometry(0.44, 0.06, 8, 24), dm(0x94a3b8, { metal: 0.8 }), 0, y0 + 0.82, zf + 0.12);
+          dmesh(dg, new THREE.CircleGeometry(0.4, 24), dm(0x15803d, { metal: 0.3, em: 0x14532d, emI: 0.4 }), 0, y0 + 0.82, zf + 0.115);
+          dmesh(dg, new THREE.CircleGeometry(0.15, 18), dm(0xbbf7d0, { em: 0x34d399, emI: 1 }), 0, y0 + 1.05, zf + 0.14);
+          dmesh(dg, new THREE.TorusGeometry(0.12, 0.025, 6, 16), dm(0xe2e8f0, { metal: 0.8 }), 0, y0 + 0.55, zf + 0.15);
+          addBox(dg, 0.34, 0.025, 0.025, 0, y0 + 0.55, zf + 0.15, 0xe2e8f0, { cast: false }); addBox(dg, 0.025, 0.34, 0.025, 0, y0 + 0.55, zf + 0.15, 0xe2e8f0, { cast: false });
+          for (const sx of [-1, 1]) { addBox(dg, 0.3, 0.24, 0.26, sx * 0.62, y0 + 0.12, zf + 0.15, 0x7c2d12, { cast: false }); addBox(dg, 0.26, 0.22, 0.22, sx * 0.62, y0 + 0.35, zf + 0.15, 0x22c55e, { cast: false, emissive: 0x166534, emInt: 0.4 }); }
         } else if (id === 'comms') {   // grey roller bay with a red-white striped lintel and a signal icon
-          addBox(g, 0.92, 1.5, 0.05, 0, y0 + 0.78, zf + 0.085, 0x475569, { cast: false, metal: 0.7 });
-          for (let i = 0; i < 7; i++) addBox(g, 0.92, 0.035, 0.06, 0, y0 + 0.18 + i * 0.2, zf + 0.115, 0x1e293b, { cast: false });
-          for (let i = 0; i < 8; i++) addBox(g, 0.12, 0.12, 0.05, -0.49 + i * 0.14, y0 + 1.62, zf + 0.09, i % 2 ? 0xf8fafc : 0xef4444, { cast: false });
-          for (const r of [0.14, 0.24]) dmesh(g, new THREE.TorusGeometry(r, 0.02, 6, 18, Math.PI), dm(0x818cf8, { em: 0x818cf8, emI: 0.9 }), 0, y0 + 1.82, zf + 0.06);
-          addBox(g, 0.1, 0.1, 0.05, 0, y0 + 1.8, zf + 0.06, 0x818cf8, { cast: false, emissive: 0x818cf8, emInt: 1 });
+          addBox(dg, 0.92, 1.5, 0.05, 0, y0 + 0.78, zf + 0.085, 0x475569, { cast: false, metal: 0.7 });
+          for (let i = 0; i < 7; i++) addBox(dg, 0.92, 0.035, 0.06, 0, y0 + 0.18 + i * 0.2, zf + 0.115, 0x1e293b, { cast: false });
+          for (let i = 0; i < 8; i++) addBox(dg, 0.12, 0.12, 0.05, -0.49 + i * 0.14, y0 + 1.62, zf + 0.09, i % 2 ? 0xf8fafc : 0xef4444, { cast: false });
+          for (const r of [0.14, 0.24]) dmesh(dg, new THREE.TorusGeometry(r, 0.02, 6, 18, Math.PI), dm(0x818cf8, { em: 0x818cf8, emI: 0.9 }), 0, y0 + 1.82, zf + 0.06);
+          addBox(dg, 0.1, 0.1, 0.05, 0, y0 + 1.8, zf + 0.06, 0x818cf8, { cast: false, emissive: 0x818cf8, emInt: 1 });
         }
         if (id === 'solar') {
           for (let i = 0; i < 3; i++) addBox(g, 0.28, 0.2, 0.04, -w / 2 + 0.35 + i * 0.3, y0 + 1.2, -d / 2 - 0.02, 0x1d4ed8, { cast: false, emissive: 0x1e3a8a, emInt: 0.5 });
@@ -4538,6 +4620,7 @@ body:not(.kids) #kids{display:none!important}
         body.position.set(cx + fx * 0.12, y0 + h / 2, cz + fz * 0.12);
         body.userData = { kind: 'building-body', facilityId: id, label, subtitle: 'Click to open its control panel', visualGroup: g };
         baseGroup.add(body); bodyZones.push(body);
+        (window.__doorHuts = window.__doorHuts || []).push({ g, body });
         addDoorHit(id, cx + fx * (zf + 0.35), y0 + 0.85, cz + fz * (zf + 0.35), 1.2, 1.8, 1.2, g, [fx, fz]);
         const hx = (side ? d : w) / 2, hz = (side ? w : d) / 2;
         EXTERIOR_PLATFORMS.push({ minX: cx - hx, maxX: cx + hx, minZ: cz - hz, maxZ: cz + hz, bottomY: y0, topY: y0 + h });
@@ -4557,6 +4640,78 @@ body:not(.kids) #kids{display:none!important}
       EXTERIOR_PLATFORMS.push({ minX: 0.38, maxX: 1.02, minZ: 3.78, maxZ: 4.42, bottomY: 0.9, topY: 4.2 });
     })();
 
+    (function baseFX() {
+      const FP = {}, RAD = { habitation: 5.6, solar: 3.2, research: 2.8, silo: 3.9, comms: 2.5 };
+      for (const id of Object.keys(RAD)) { const b = bodyZones.find((z) => z.userData && z.userData.facilityId === id && z.userData.kind === 'building-body'); if (b) FP[id] = { x: b.position.x, z: b.position.z, r: RAD[id] }; }
+      const mk = (color) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+      const bub = {};
+      for (const id of Object.keys(FP)) {
+        const p = FP[id], geo = new THREE.SphereGeometry(p.r, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2);
+        const shell = new THREE.Mesh(geo, mk(0x38bdf8)), wire = new THREE.Mesh(geo, mk(0x7dd3fc)); wire.material.wireframe = true;
+        const g = new THREE.Group(); g.add(shell); g.add(wire); g.position.set(p.x, 0.05, p.z); g.visible = false; g.renderOrder = 6; baseGroup.add(g);
+        bub[id] = { g, shell, wire, a: 0 };
+      }
+      // blowing dust and radiation sparks
+      const mkPts = (n, color, size) => {
+        const pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = (Math.random() - 0.5) * 34; pos[i * 3 + 1] = Math.random() * 7; pos[i * 3 + 2] = (Math.random() - 0.5) * 30; }
+        const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        const pt = new THREE.Points(geo, new THREE.PointsMaterial({ color, size, sizeAttenuation: false, transparent: true, opacity: 0, depthWrite: false, fog: false }));
+        pt.frustumCulled = false; pt.visible = false; baseGroup.add(pt); return { pt, pos, n, a: 0 };
+      };
+      const dust = mkPts(380, 0xd9b48a, 3.2), rad = mkPts(150, 0xfff1a8, 2.6);
+      // solar panels get a dusty coat as cleanliness drops
+      const blue = new THREE.Color(0x1d4ed8), tan = new THREE.Color(0x8b6a4a); let lastK = -1;
+      const pulses = [];
+      window.__fxPulse = function (fid, kind) {
+        const p = FP[fid]; if (!p) return;
+        const col = kind === 'bad' ? 0xf87171 : kind === 'shield' ? 0x38bdf8 : 0x4ade80;
+        const m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.5, depthWrite: false, wireframe: kind === 'bad' }));
+        m.position.set(p.x, 0.05, p.z); m.scale.setScalar(p.r * 0.5); m.renderOrder = 7; baseGroup.add(m); pulses.push({ m, t: 0, r: p.r });
+      };
+      let weatherNow = 'quiet';
+      window.__fxTick = function (t, dt) {
+        if (state.mode !== 'game') { for (const id in bub) bub[id].g.visible = false; dust.pt.visible = rad.pt.visible = false; return; }
+        const storm = typeof stormActive === 'function' && stormActive();
+        const ft = state.forecast && state.forecast.type;
+        weatherNow = storm ? 'dust' : (ft === 'dust' || ft === 'flare' ? ft : 'quiet');
+        const wx = weatherNow !== 'quiet';
+        const guarded = (id) => {
+          if (window.__fxProtected) return !!window.__fxProtected(id, weatherNow);
+          const g = state.guard && state.guard[id];
+          return g === state.sol || (wx && g === state.sol - 1) || (id === 'habitation' && !!(state.sheltered || state.shelterEarly));
+        };
+        for (const id in bub) {
+          const b = bub[id], prot = guarded(id), exposed = wx && !prot && !(window.__fxJr && weatherNow !== 'flare');
+          const target = prot ? 0.16 : (exposed ? 0.1 : 0), pulse = 0.82 + 0.18 * Math.sin(t * 3 + id.length);
+          b.a += (target - b.a) * Math.min(1, dt * 4);
+          const c = prot ? 0x38bdf8 : 0xef4444;
+          b.shell.material.color.setHex(c); b.wire.material.color.setHex(prot ? 0x7dd3fc : 0xfca5a5);
+          b.shell.material.opacity = b.a * pulse; b.wire.material.opacity = Math.min(0.6, b.a * 3.2) * pulse;
+          b.g.visible = b.a > 0.004;
+        }
+        const dT = weatherNow === 'dust' ? (storm ? 0.95 : 0.75) : 0, rT = weatherNow === 'flare' ? 0.9 : 0;
+        for (const [S, tg, kind] of [[dust, dT, 'dust'], [rad, rT, 'rad']]) {
+          S.a += (tg - S.a) * Math.min(1, dt * 1.5); S.pt.visible = S.a > 0.01; if (!S.pt.visible) continue;
+          S.pt.material.opacity = kind === 'rad' ? S.a * (0.6 + 0.4 * Math.sin(t * 9)) : S.a;
+          const P = S.pos;
+          for (let i = 0; i < S.n; i++) {
+            if (kind === 'dust') { P[i * 3] += dt * (5 + (i % 5)); P[i * 3 + 1] += Math.sin(t + i) * dt * 0.4; if (P[i * 3] > 17) P[i * 3] = -17; }
+            else { P[i * 3 + 1] -= dt * (4 + (i % 4)); P[i * 3] += dt * 1.2; if (P[i * 3 + 1] < 0) { P[i * 3 + 1] = 7; P[i * 3] = (Math.random() - 0.5) * 34; } }
+          }
+          S.pt.geometry.attributes.position.needsUpdate = true;
+        }
+        if (state.bs && typeof solarPanels !== 'undefined') {
+          const k = Math.round((1 - state.bs.clean / 100) * 0.85 * 20) / 20;
+          if (k !== lastK) { lastK = k; solarPanels.forEach((p) => { try { p.material.color.copy(blue).lerp(tan, k); p.material.emissiveIntensity = 0.45 * (1 - k * 0.8); } catch (_) {} }); }
+        }
+        if (state.sheltered) { try { crewExt.concat(crewAmb).forEach((c) => { c.visible = false; }); } catch (_) {} }
+        for (let i = pulses.length - 1; i >= 0; i--) {
+          const q = pulses[i]; q.t += dt; const u = q.t / 1.3;
+          if (u >= 1) { baseGroup.remove(q.m); q.m.geometry.dispose(); q.m.material.dispose(); pulses.splice(i, 1); continue; }
+          q.m.scale.setScalar(q.r * (0.5 + 0.9 * u)); q.m.material.opacity = 0.55 * (1 - u);
+        }
+      };
+    })();
     (function roverHit() {
       const hit = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.5, 1.6), new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide }));
       hit.position.set(0, 0.75, 0);
@@ -4774,7 +4929,7 @@ body:not(.kids) #kids{display:none!important}
       const hit = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide }));
       hit.position.set(x, y, z);
       const br = BRANDS[label] || null;
-      hit.userData = { kind: 'info', label: `ℹ️ ${label}`, subtitle: br ? `${br[0]} · click or [E] to learn more` : 'Click or [E] to learn what this is', fact, name: label, brand: br, visualGroup: g };
+      hit.userData = { kind: 'info', label: `ℹ️ ${label}`, get subtitle() { const k = state.viewMode === 'fps' ? 'click or [E]' : 'click'; return br ? `${br[0]} · ${k} to learn more` : `${k.charAt(0).toUpperCase()}${k.slice(1)} to learn what this is`; }, fact, name: label, brand: br, visualGroup: g };
       g.add(hit); targetList.push(hit);
       if (br && BRAND_TAGGED.has(label)) { try { const sp = brandSprite(br[0], br[1]); sp.position.set(x, y + h / 2 + 0.3, z); g.add(sp); } catch (_) {} }
     }
@@ -6164,6 +6319,118 @@ body:not(.kids) #kids{display:none!important}
         d.choices.push(o);
       }
     })();
+    // ---- v13: balance pass. Every plan now trades a DIFFERENT resource, nothing is free, and costs are big enough to feel ----
+    (function rebalance() {
+      // 'id/style': [fx, gamble?, plan?]   gamble = [p, goodFx, badFx] | null (remove) | undefined (keep)
+      const OV = {
+        'flarePrep/safe': [{ power: -3, science: -2 }], 'flarePrep/balanced': [{ scrap: -3, shield: 9 }],
+        'flarePrep/bold': [{ science: 4 }, [0.4, {}, { shield: -10, dose: 4 }]], 'flarePrep/clever': [{ power: -2, science: 3 }],
+        'dustPrep/safe': [{ power: -3, battery: 3 }], 'dustPrep/balanced': [{ power: -1 }, [0.55, {}, { clean: -18 }]],
+        'dustPrep/bold': [{ power: 3, science: 3, calib: -10 }, undefined, 'Grab +3 kW and finish experiments, but dust will scratch the array: max power drops by 1 kW for good.'],
+        'dustPrep/clever': [{ power: -2, clean: -8 }],
+        'flareWork/safe': [{ power: -2, align: -10 }], 'flareWork/balanced': [{ align: 20, dose: 5 }],
+        'flareWork/bold': [{ align: 40, science: 3, dose: 12 }], 'flareWork/clever': [{ align: 15, power: -3 }],
+        'dustLab/safe': [{ power: -2, calib: 20, align: 15, clean: 8 }], 'dustLab/balanced': [{ science: 3, calib: -8 }],
+        'dustLab/bold': [{ science: 6, calib: -18, clean: -15 }], 'dustLab/clever': [{ science: 3, morale: 5, power: -2 }],
+        'airAlarm/safe': [{ power: -4, o2: 14 }], 'airAlarm/balanced': [{ scrap: -2, o2: 10 }],
+        'airAlarm/bold': [{ o2: 6, morale: -10 }, [0.5, { o2: 8 }, { science: -5 }]], 'airAlarm/clever': [{ scrap: -1, o2: 9, morale: -8 }],
+        'foodLow/safe': [{ food: 12, morale: -10 }], 'foodLow/balanced': [{ power: -2, food: 10, crop: -12 }],
+        'foodLow/bold': [{}, [0.4, { food: 20, crop: 10 }, { food: -8, crop: -18 }]], 'foodLow/clever': [{ food: 8, power: -2, morale: -6 }],
+        'shieldLow/safe': [{ scrap: -3, shield: 15 }], 'shieldLow/balanced': [{ power: -2, shield: 9, dose: -3 }],
+        'shieldLow/bold': [{ science: 5, shield: -8 }, [0.5, {}, { o2: -8, dose: 4 }]], 'shieldLow/clever': [{ shield: 10, scrap: -1, morale: -6 }],
+        'powerShort/safe': [{ science: -3, morale: -4 }], 'powerShort/balanced': [{ scrap: -1, dose: 2 }],
+        'powerShort/bold': [{ power: 3 }, [0.5, {}, { battery: -8, calib: -10 }]], 'powerShort/clever': [{ morale: -12 }],
+        'roverTrouble/safe': [{ science: -4 }], 'roverTrouble/balanced': [{ science: 1, power: -2 }],
+        'roverTrouble/bold': [{}, [0.4, { samples: 3, science: 2 }, { scrap: -2, science: -3 }]], 'roverTrouble/clever': [{ power: -2 }, [0.6, { samples: 2, science: 1 }, { science: -3 }]],
+        'lowMorale/safe': [{ morale: 22, science: -4, food: -4 }], 'lowMorale/balanced': [{ morale: 14, food: -6 }],
+        'lowMorale/bold': [{ science: 3 }, [0.35, { morale: 12 }, { morale: -25 }]], 'lowMorale/clever': [{ power: -2, morale: 14 }],
+        'strangeRock/safe': [{ power: -1, science: 2 }], 'strangeRock/balanced': [{ science: 5, dose: 4 }],
+        'strangeRock/bold': [{ power: -3 }, [0.4, { science: 11 }, { science: 2, calib: -18 }]], 'strangeRock/clever': [{ power: -2, science: 2, samples: 1 }],
+        'meteoroid/safe': [{ scrap: -3 }], 'meteoroid/balanced': [{ power: -2, o2: -6 }],
+        'meteoroid/bold': [{ science: 3 }, [0.4, {}, { o2: -24, morale: -8 }]], 'meteoroid/clever': [{ scrap: -1, o2: -4, power: -1 }],
+        'earthRequest/safe': [{ science: -4 }], 'earthRequest/balanced': [{ power: -2, science: 3 }],
+        'earthRequest/bold': [{ power: -3, science: 8, morale: -12, calib: -10 }, [0.5, { science: 3 }, { science: -4, calib: -8 }]], 'earthRequest/clever': [{ science: 2, power: -1 }],
+        'maintenance/safe': [{ power: -3, calib: 30, align: 25, clean: 15 }], 'maintenance/balanced': [{ power: -2, calib: 20, align: 12 }],
+        'maintenance/bold': [{ science: 3, calib: -15, align: -15 }, [0.5, {}, { power: -2, o2: -6 }]], 'maintenance/clever': [{ calib: 8, align: 6, clean: 5, science: 2, power: -1 }],
+        'dustDevil/safe': [{ morale: 6, science: -2, calib: -6 }], 'dustDevil/balanced': [{ power: -2, science: 4 }],
+        'dustDevil/bold': [{ science: 7, dose: 5, morale: 6 }, [0.5, {}, { dose: 4, calib: -12 }]], 'dustDevil/clever': [{ science: 1 }, [0.5, { clean: 25 }, { clean: -12, power: -2 }]],
+        'iceFind/safe': [{ power: -2, shield: 12 }], 'iceFind/balanced': [{ food: 6, crop: 8, dose: 3 }],
+        'iceFind/bold': [{ power: -3 }, [0.4, { science: 9 }, { science: 1, scrap: -3 }]], 'iceFind/clever': [{ power: -2, shield: 5, food: 4 }],
+        'protonBurst/safe': [{ science: -2, dose: 1 }], 'protonBurst/balanced': [{ science: 3, dose: 6 }],
+        'protonBurst/bold': [{ science: 6, dose: 14 }, [0.5, {}, { dose: 8, calib: -10 }]], 'protonBurst/clever': [{ science: 1, dose: 3, power: -1 }],
+        'scrapField/safe': [{ power: -2, scrap: 2 }], 'scrapField/balanced': [{ scrap: 3, dose: 4 }],
+        'scrapField/bold': [{ scrap: 5, dose: 9, o2: -10 }, [0.5, { scrap: 2 }, { dose: 6, o2: -8 }]], 'scrapField/clever': [{ power: -1, scrap: 1, samples: 1 }],
+        'filterClog/safe': [{ scrap: -2, o2: 8 }], 'filterClog/balanced': [{ o2: 5, morale: -8 }],
+        'filterClog/bold': [{ science: 4 }, [0.4, {}, { o2: -22, clean: -15 }]], 'filterClog/clever': [{ o2: 6, crop: -8 }],
+        'panelGrime/safe': [{ clean: 35, dose: 4, power: -2 }], 'panelGrime/balanced': [{ clean: 22, battery: -5 }],
+        'panelGrime/bold': [{ science: 3, power: 1 }, [0.35, { clean: 30 }, { clean: -18 }]], 'panelGrime/clever': [{ clean: 14, power: -1 }],
+        'sleepShift/safe': [{ morale: 22, science: -4 }], 'sleepShift/balanced': [{ morale: 10, power: -2 }],
+        'sleepShift/bold': [{ science: 6, morale: -20 }, [0.4, {}, { calib: -25, dose: 4 }]], 'sleepShift/clever': [{ morale: 11, food: -4 }],
+        'cropBlight/safe': [{ food: -10, crop: 12 }], 'cropBlight/balanced': [{ power: -2, food: 3, crop: 5 }],
+        'cropBlight/bold': [{ food: 12 }, [0.4, {}, { morale: -22, science: -5 }]], 'cropBlight/clever': [{ scrap: -2, crop: 14, food: -2 }],
+        'sampleFridge/safe': [{ power: -2, science: 2 }], 'sampleFridge/balanced': [{ science: 5, samples: -1 }],
+        'sampleFridge/bold': [{ science: 7, scrap: -1 }, [0.4, {}, { science: -8 }]], 'sampleFridge/clever': [{ science: 3 }, [0.55, {}, { science: -6 }]],
+        'toolBreak/safe': [{ power: -3, scrap: -1 }], 'toolBreak/balanced': [{ scrap: -1, calib: -8 }],
+        'toolBreak/bold': [{ science: 3 }, [0.4, {}, { scrap: -3, dose: 4 }]], 'toolBreak/clever': [{ power: -2, calib: -6 }],
+        'sciDebate/safe': [{ science: 2, morale: -8 }], 'sciDebate/balanced': [{ science: 4, power: -2 }],
+        'sciDebate/bold': [{ power: -2 }, [0.4, { science: 10 }, { science: 1, morale: -14 }]], 'sciDebate/clever': [{ power: -1 }, [0.5, { science: 5 }, { science: 2, morale: -6 }]],
+        'coldNight/safe': [{ power: -3, battery: 3 }], 'coldNight/balanced': [{ power: -1, morale: -8, battery: 2 }],
+        'coldNight/bold': [{ power: 1 }, [0.4, { science: 3 }, { battery: -18, calib: -22 }]], 'coldNight/clever': [{ power: -1, battery: 1, science: -3 }],
+        'medicalNick/safe': [{ science: -4, power: -1, morale: 6 }], 'medicalNick/balanced': [{ science: 1, morale: -6 }],
+        'medicalNick/bold': [{ science: 5 }, [0.4, {}, { morale: -18, dose: 5, science: -7 }]], 'medicalNick/clever': [{ power: -2, morale: 4, science: -1 }],
+        'greenhouseLights/safe': [{ food: 4, science: -2 }], 'greenhouseLights/balanced': [{ power: -2, food: 7 }],
+        'greenhouseLights/bold': [{ power: -3, food: 13, morale: -6 }, [0.5, {}, { crop: -20, power: -2 }]], 'greenhouseLights/clever': [{ power: -1, food: 5, crop: -6 }],
+        'dishWobble/safe': [{ power: -3, align: 28 }], 'dishWobble/balanced': [{ align: 35, dose: 4 }],
+        'dishWobble/bold': [{ science: 3 }, [0.4, {}, { science: -7, align: -15 }]], 'dishWobble/clever': [{ align: 18, morale: -6 }],
+        'freezerFail/safe': [{ power: -3, scrap: -1 }], 'freezerFail/balanced': [{ food: 5, morale: -6 }],
+        'freezerFail/bold': [{ science: 3 }, [0.4, { food: 5 }, { food: -26 }]], 'freezerFail/clever': [{ power: -1 }, [0.55, { food: 2 }, { food: -14 }]],
+        'deltaTrek/safe': [{ science: 2, power: -1 }], 'deltaTrek/balanced': [{ science: 6, dose: 4, o2: -5 }],
+        'deltaTrek/bold': [{ science: 10, dose: 9, o2: -12, power: -2 }, [0.5, { science: 3 }, { dose: 6, morale: -8 }]], 'deltaTrek/clever': [{ science: 4, power: -3 }],
+        'airlockSeal/safe': [{ scrap: -2, o2: 5 }], 'airlockSeal/balanced': [{ o2: -6 }],
+        'airlockSeal/bold': [{ science: 3 }, [0.4, {}, { o2: -26 }]], 'airlockSeal/clever': [{ scrap: -1, morale: -6 }],
+        'extraRations/safe': [{ morale: 6, science: -2 }], 'extraRations/balanced': [{ food: -5, morale: 12 }],
+        'extraRations/bold': [{ food: -14, morale: 24 }, [0.5, {}, { morale: -10, food: -6 }]], 'extraRations/clever': [{ morale: 9, food: -2, power: -1 }],
+        'crewQuarrel/safe': [{ science: -3, morale: 14 }], 'crewQuarrel/balanced': [{ morale: 8, power: -2 }],
+        'crewQuarrel/bold': [{ science: 3 }, [0.4, { morale: 6 }, { morale: -28, calib: -14 }]], 'crewQuarrel/clever': [{ morale: 10, calib: -8 }],
+        'beaconTest/safe': [{ science: -3, power: -2 }], 'beaconTest/balanced': [{ power: -1, morale: 2, science: -1 }],
+        'beaconTest/bold': [{ science: 5 }, [0.5, {}, { dose: 5, morale: -8 }]], 'beaconTest/clever': [{ power: -1, science: 1 }],
+        'stormPower/safe': [{ science: -4, morale: -8, battery: 4 }], 'stormPower/balanced': [{ battery: -6, science: 2 }],
+        'stormPower/bold': [{ battery: -12, science: 7 }], 'stormPower/clever': [{ battery: 3, morale: -6, science: -1 }],
+        'stormAir/safe': [{ scrap: -2, power: -2, o2: 8 }], 'stormAir/balanced': [{ o2: -4, clean: 10 }],
+        'stormAir/bold': [{ o2: 12, calib: -14, power: -2 }], 'stormAir/clever': [{ scrap: -1, o2: 5, calib: -6 }],
+        'stormComms/safe': [{ power: -2, align: 10 }], 'stormComms/balanced': [{ science: 1, align: -4 }],
+        'stormComms/bold': [{ science: 6, align: -14 }], 'stormComms/clever': [{ power: -1, align: 4 }],
+        'stormFood/safe': [{ power: -3, food: 9 }, undefined, 'Costs 3 kW, saves the harvest.'], 'stormFood/balanced': [{ food: 6, crop: -18 }],
+        'stormFood/bold': [{ science: 3 }, [0.4, { food: 3 }, { food: -14 }]], 'stormFood/clever': [{ food: 4, crop: -8, power: -1 }],
+        'stormCabin/safe': [{ power: -2, morale: 16 }, undefined, 'Costs 2 kW and lifts spirits.'], 'stormCabin/balanced': [{ morale: 9, science: -2 }],
+        'stormCabin/bold': [{ science: 6, morale: -16 }], 'stormCabin/clever': [{ morale: 10, power: -1 }],
+        'stormEVA/safe': [{ power: -2 }], 'stormEVA/balanced': [{ dose: 6 }],
+        'stormEVA/bold': [{ science: 4 }, [0.4, {}, { scrap: -3, power: -2 }]], 'stormEVA/clever': [{ power: -1, scrap: -2 }],
+        'stormRover/safe': [{ battery: -3, power: -2 }], 'stormRover/balanced': [{ scrap: -2 }],
+        'stormRover/bold': [{}, [0.45, { science: 7 }, { scrap: -3, science: -4 }]], 'stormRover/clever': [{ battery: -2, science: 1, power: -1 }],
+        'stormBreach/safe': [{ power: -3, science: -3, o2: -3 }], 'stormBreach/balanced': [{ scrap: -2, o2: -6 }],
+        'stormBreach/bold': [{ science: 4 }, [0.45, {}, { o2: -20 }]], 'stormBreach/clever': [{ power: -1, o2: -4, scrap: -1 }],
+        'stormSamples/safe': [{ power: -2, science: 3 }], 'stormSamples/balanced': [{ science: 6, samples: -1 }],
+        'stormSamples/bold': [{ science: 9, calib: -14 }], 'stormSamples/clever': [{ power: -1, science: 4, calib: -5 }],
+        'stormNight/safe': [{ science: -3, morale: 10, power: -1 }], 'stormNight/balanced': [{ science: 3, morale: -4 }],
+        'stormNight/bold': [{ science: 8, morale: -14, dose: 2 }], 'stormNight/clever': [{ morale: 10, food: -3 }]
+      };
+      let hit = 0;
+      for (const d of DECISIONS.concat(STORM)) for (const c of d.choices) {
+        const o = OV[d.id + '/' + c.s]; if (!o) continue; hit++;
+        c.fx = o[0];
+        if (o[1] !== undefined) {
+          const og = c.g;
+          if (o[1] === null) delete c.g;
+          else {
+            const keep = (m, dflt) => (m && !/shortcut backfired/.test(m)) ? m : dflt;
+            c.g = { p: o[1][0], good: { fx: o[1][1], msg: keep(og && og.good.msg, 'It paid off.') }, bad: { fx: o[1][2], msg: keep(og && og.bad.msg, 'It backfired.') } };
+          }
+        }
+        if (o[2]) c.plan = o[2];
+      }
+      window.__DEC_REBAL = hit;
+    })();
     const CRISES = DECISIONS; // kept for older tests / tools
 
     // ---------- helpers ----------
@@ -6689,7 +6956,7 @@ body:not(.kids) #kids{display:none!important}
 
           if (document.pointerLockElement === renderer.domElement) {
             if (hoveredGroup) { setGroupHighlight(hoveredGroup, false); hoveredGroup = null; }
-            if (!isAnyModalOpen() && hits.length > 0 && hits[0].distance <= (hits[0].object.userData.kind === 'door' ? 3.2 : 9.5) && doorOk(hits[0].object.userData)) {
+            if (!isAnyModalOpen() && hits.length > 0 && hits[0].distance <= (hits[0].object.userData.kind === 'door' ? 3.2 : reachOf(hits[0].object.userData, 9.5)) && doorOk(hits[0].object.userData)) {
               const data = hits[0].object.userData;
               state.fpsTargetedObject = data;
               hoveredGroup = data.visualGroup;
@@ -6700,10 +6967,12 @@ body:not(.kids) #kids{display:none!important}
             } else {
               state.fpsTargetedObject = null;
               fpsReticleEl.classList.remove('locked-target');
-              fpsPromptEl.classList.remove('visible');
+              if (state.insideBuilding && !isAnyModalOpen() && hits.length > 0 && hits[0].distance <= 9.5 && hits[0].object.userData.kind === 'wall-button') {
+                const tx = `WALK CLOSER // ${hits[0].object.userData.label}`; if (fpsPromptEl.textContent !== tx) fpsPromptEl.textContent = tx; fpsPromptEl.classList.add('visible');
+              } else fpsPromptEl.classList.remove('visible');
             }
           } else {
-            state.fpsTargetedObject = (!isAnyModalOpen() && hits.length > 0 && hits[0].distance <= (hits[0].object.userData.kind === 'door' ? 3.2 : 9.5) && doorOk(hits[0].object.userData)) ? hits[0].object.userData : null;
+            state.fpsTargetedObject = (!isAnyModalOpen() && hits.length > 0 && hits[0].distance <= (hits[0].object.userData.kind === 'door' ? 3.2 : reachOf(hits[0].object.userData, 9.5)) && doorOk(hits[0].object.userData)) ? hits[0].object.userData : null;
             fpsReticleEl.classList.toggle('locked-target', !!state.fpsTargetedObject);
             if (state.fpsTargetedObject) {
               { const tx = `[E] OR CLICK // ${state.fpsTargetedObject.label}`; if (fpsPromptEl.textContent !== tx) fpsPromptEl.textContent = tx; }
@@ -6745,6 +7014,7 @@ body:not(.kids) #kids{display:none!important}
       }
 
       updateRover(t, dt);
+      try { if (window.__fxTick) window.__fxTick(t, dt); } catch (_) {}
       if (state.mode === 'game') drawMinimap();
       antenna.rotation.y = t * 0.8;
       renderer.render(scene, camera);
@@ -6781,7 +7051,7 @@ body:not(.kids) #kids{display:none!important}
             <rect x="26" y="250" width="588" height="38" rx="10" fill="#1e293b"/>${T(320, 275, 'Any of the first three at 0%, or Dose at 100% = mission over', {a:'middle', s:14, c:'#fca5a5'})}</svg>` },
 
         { title: 'Click a building, spend power',
-          cap: 'Click any <b>building</b> to open its control panel. Every <b>action</b> costs power or scrap and makes survival a bit more likely. You cannot afford everything, so choose. Press <b>V</b> for first person and walk through the doors for physical wall buttons.',
+          cap: 'Click any <b>building</b> to open its control panel. Every <b>action</b> costs power, scrap or a stat like morale, and makes survival a bit more likely. You cannot afford everything, so choose. Press <b>V</b> to walk the base; doors and wall buttons only work when you are standing close to them.',
           svg: () => `<svg viewBox="0 0 640 300"><rect width="640" height="300" fill="#2a1208"/><rect y="200" width="640" height="100" fill="#7c2d12"/>
             ${[[60, '🏠', 'Habitat'], [150, '☀️', 'Solar'], [240, '🔬', 'Lab'], [330, '🌱', 'Silo'], [420, '📡', 'Comms']].map(([x, e, n]) => `<g><rect x="${x - 30}" y="120" width="60" height="70" rx="10" fill="#334155" stroke="${n === 'Habitat' ? '#38bdf8' : '#475569'}" stroke-width="2">${n === 'Habitat' ? '<animate attributeName="stroke-width" values="2;5;2" dur="1.2s" repeatCount="indefinite"/>' : ''}</rect>${T(x, 160, e, {a:'middle', s:28})}${T(x, 182, n, {a:'middle', s:11, c:'#cbd5e1'})}</g>`).join('')}
             <text x="60" y="110" font-size="30" text-anchor="middle">👆<animateMotion dur="1.6s" begin="0.2s" fill="freeze" path="M300 260 L0 -6"/></text>
@@ -6792,7 +7062,7 @@ body:not(.kids) #kids{display:none!important}
             <text x="420" y="262" fill="#fca5a5" font-size="13" font-weight="700" opacity="0">-2 kW<animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.4;.45;.6" dur="9s" repeatCount="indefinite"/></text></svg>` },
 
         { title: 'End the sol: make a decision',
-          cap: 'When you press <b>End Sol</b>, the evening brings a <b>decision</b> with <b>four plans</b>. Nothing tells you which is the careful one, so read the gains and costs yourself. Some plans are a <b>gamble</b> and could go either way. The right choice depends on what you need most.',
+          cap: 'When you press <b>End Sol</b>, a normal day brings an evening <b>decision</b> with <b>four plans</b>. Each trades a different resource, and nothing tells you which is careful, so read the gains and costs yourself. Some plans are a <b>gamble</b>. Flare and dust days have no decision: your preparation decides what happens.',
           svg: () => `<svg viewBox="0 0 640 300"><rect width="640" height="300" fill="#0b1220"/>
             <circle cx="90" cy="70" r="26" fill="#fde047"><animate attributeName="cy" values="70;70;250;250" keyTimes="0;.1;.35;1" dur="10s" repeatCount="indefinite"/><animate attributeName="fill" values="#fde047;#fde047;#fb923c;#fb923c" keyTimes="0;.1;.35;1" dur="10s" repeatCount="indefinite"/></circle>
             <rect y="236" width="640" height="64" fill="#7c2d12"/><circle cx="560" cy="60" r="16" fill="#e2e8f0" opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.3;.4;1" dur="10s" repeatCount="indefinite"/></circle>
@@ -6812,8 +7082,25 @@ body:not(.kids) #kids{display:none!important}
             ${T(480, 24, '🌪 DUST STORM', {a:'middle', s:14, c:'#fdba74'})}${T(480, 280, 'Stow panels, power drops', {a:'middle', s:12, c:'#fed7aa'})}
             <rect x="0" y="0" width="640" height="3" fill="#38bdf8"/></svg>` },
 
+        { title: 'Watch the base: protected or exposed?',
+          cap: 'On a flare or dust day the base shows you what is happening. A <b>cyan dome</b> means that building is protected because you prepared it. A <b>red shimmer</b> means it is exposed and will be damaged. Dust blows across the map, flares send yellow sparks, dirty panels turn tan and a misaligned dish wanders.',
+          svg: () => `<svg viewBox="0 0 640 300"><rect width="640" height="300" fill="#2a1208"/><rect y="226" width="640" height="74" fill="#7c2d12"/>
+            ${BASE(180, 226, 1.1)}<path d="M96 226 A84 90 0 0 1 264 226 Z" fill="#38bdf8" fill-opacity=".18" stroke="#7dd3fc" stroke-width="3"><animate attributeName="fill-opacity" values=".1;.3;.1" dur="1.6s" repeatCount="indefinite"/></path>
+            ${BASE(470, 226, 1.1)}<path d="M386 226 A84 90 0 0 1 554 226 Z" fill="#ef4444" fill-opacity=".12" stroke="#fca5a5" stroke-width="3" stroke-dasharray="7 5"><animate attributeName="stroke-opacity" values=".3;1;.3" dur="1.1s" repeatCount="indefinite"/></path>
+            ${T(180, 40, 'PROTECTED', {a:'middle', s:16, c:'#7dd3fc'})}${T(180, 62, 'you prepared it', {a:'middle', s:12, c:'#bae6fd', w:500})}
+            ${T(470, 40, 'EXPOSED', {a:'middle', s:16, c:'#fca5a5'})}${T(470, 62, 'it will take damage', {a:'middle', s:12, c:'#fecaca', w:500})}
+            ${Array.from({ length: 18 }, (_, i) => `<circle cx="${(i * 67) % 640}" cy="${90 + (i * 41) % 130}" r="${1.5 + i % 3}" fill="#fdba74" opacity=".7"><animate attributeName="cx" values="${(i * 67) % 640};${((i * 67) % 640) + 160}" dur="${2 + (i % 4) * .5}s" repeatCount="indefinite"/></circle>`).join('')}</svg>` },
+
+        { title: 'Raw scrap, the workshop and the rover',
+          cap: 'Scrap on the map is <b>RAW</b>: pick it up, then use <b>Process Raw Scrap</b> in the Food Silo to make it usable. The <b>rover</b> can fetch scrap, explore for science, sweep panels and cover itself, but it is never storm-proof, so <b>cover it the day before</b> a flare or dust storm.',
+          svg: () => `<svg viewBox="0 0 640 300"><rect width="640" height="300" fill="#0b1220"/>
+            ${[[70, '🔩', 'RAW scrap', '#fb923c'], [250, '🏭', 'Process (Silo)', '#34d399'], [430, '⚙️', 'Usable scrap', '#38bdf8']].map(([x, e, n, c], i) => `<g><rect x="${x - 55}" y="70" width="110" height="90" rx="14" fill="#1e293b" stroke="${c}" stroke-width="2"/><text x="${x}" y="120" font-size="38" text-anchor="middle">${e}</text>${T(x, 150, n, {a:'middle', s:12, c})}</g>`).join('')}
+            <path d="M130 115 H190 M310 115 H370" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 5" fill="none"><animate attributeName="stroke-dashoffset" values="0;-22" dur="1s" repeatCount="indefinite"/></path>
+            <g><text x="560" y="130" font-size="46" text-anchor="middle">🚙<animateTransform attributeName="transform" type="rotate" values="-8 560 120;8 560 120;-8 560 120" dur="2s" repeatCount="indefinite"/></text>${T(560, 160, 'Rover', {a:'middle', s:13, c:'#fde047'})}</g>
+            ${T(320, 214, 'Rover: explore 3 kW · fetch scrap 3 kW · sweep panels 2 kW · cover 2 kW', {a:'middle', s:13, c:'#e2e8f0', w:600})}${T(320, 244, 'Modules: Cargo Bay · Solar Charger · Storm Shell', {a:'middle', s:13, c:'#94a3b8', w:500})}</svg>` },
+
         { title: 'Sols 17 to 20: the Great Dust Storm',
-          cap: 'On <b>Sol 17</b> the <b>Great Dust Storm</b> hits for 4 sols, even if your science is done. Power is low (about 5 kW), so keep only the modules you need ON. Each storm day brings <b>surprise events that pop up while you work</b>, plus one evening decision. Survive it with the science goal met and you win. Good luck, Commander!',
+          cap: 'On <b>Sol 17</b> the <b>Great Dust Storm</b> hits for 4 sols, even if your science is done. Power is low (about 5 kW), so keep only the modules you need ON. Surprise <b>crises pop up on their own</b> while you work, 1 or 2 a sol, so take a moment to answer each. Survive it with the science goal met and you win. Good luck, Commander!',
           svg: () => `<svg viewBox="0 0 640 300"><rect width="640" height="300" fill="#2b0f06"/><rect width="640" height="300" fill="#7c2d12"><animate attributeName="opacity" values="0;.7;.5;.7" dur="4s" repeatCount="indefinite"/></rect><rect y="238" width="640" height="62" fill="#5b1d0b"/>
             ${BASE(320, 238, 1.2)}
             ${Array.from({ length: 36 }, (_, i) => `<circle cx="${(i * 71) % 640}" cy="${20 + (i * 43) % 250}" r="${1.5 + i % 4}" fill="#fdba74" opacity=".75"><animate attributeName="cx" values="${(i * 71) % 640};${((i * 71) % 640) - 700}" dur="${1.2 + (i % 5) * .3}s" repeatCount="indefinite"/></circle>`).join('')}
@@ -6828,9 +7115,9 @@ body:not(.kids) #kids{display:none!important}
       function render() {
         clearTimeout(timer); clearInterval(runner); runner = null;
         const st = STEPS[idx];
-        stage.innerHTML = st.svg();
+        stage.innerHTML = (window.__story && idx === STEPS.length - 1) ? st.svg().replace('GREAT DUST STORM · SOL 17–20', 'STORMS AND FLARES, FOREVER').replace('🏆 WIN!', '♾ SURVIVE') : st.svg();
         if (st.run) runner = st.run(q);
-        $$('tut-title').textContent = st.title; $$('tut-cap').innerHTML = st.cap;
+        const __sl = window.__story && idx === STEPS.length - 1; $$('tut-title').textContent = __sl ? 'Weather never stops' : st.title; $$('tut-cap').innerHTML = __sl ? 'In Story Mode flares and dust storms keep coming at random, forever. There is no Great Dust Storm and no final sol. Prepare the day before each one, keep your supplies up, and see how long your crew can last. Good luck, Commander!' : st.cap;
         $$('tut-step').textContent = `// STEP ${idx + 1} OF ${STEPS.length}`;
         $$('tut-dots').innerHTML = STEPS.map((_, i) => `<i class="${i === idx ? 'on' : ''}" data-i="${i}"></i>`).join('');
         $$('tut-back').style.visibility = idx === 0 ? 'hidden' : 'visible';
@@ -6868,7 +7155,7 @@ body:not(.kids) #kids{display:none!important}
       const _toast = toast;
       toast = function (msg) { try { if (crisisEl && crisisEl.classList.contains('active')) return; } catch (_) {} return _toast(msg); };
       const _lr = launchRover;
-      launchRover = function (s) { if (!state.expedition && !state.rover.broken && state.power < 2) { _toast('Not enough power for a rover trip (needs 2 kW).'); return; } return _lr(s); };
+      launchRover = function (s) { if (!state.expedition && !state.rover.broken && state.power < roverCost()) { _toast(`Not enough power for a rover trip (needs ${roverCost()} kW).`); return; } return _lr(s); };
       function fitDrawer() {
         try {
           const th = document.querySelector('.top-hud'); if (!th || !drawerEl) return;
@@ -6934,9 +7221,9 @@ body:not(.kids) #kids{display:none!important}
       const rand = rng(seed || (Math.floor(Math.random() * 1e9) + 1));
       const st = {
         sol: 1, life: 82, shield: 72, rand, diff: DIFFK[diff] ? diff : 'normal',
-        mods: { hab: { on: true, lvl: 1 }, silo: { on: false, lvl: 1 }, lab: { on: true, lvl: 1 }, comms: { on: false, lvl: 1 }, solar: { on: true, lvl: 1 } },
+        mods: { hab: { on: false, lvl: 1 }, silo: { on: false, lvl: 1 }, lab: { on: false, lvl: 1 }, comms: { on: false, lvl: 1 }, solar: { on: true, lvl: 1 } }, flipped: {},
         spent: 0, carry: { power: 0, flare: 1 }, nextCarry: { power: 0, flare: 1 },
-        schedule: null, hist: [], over: null, report: 'Welcome to Mars! Keep the crew alive until the rescue ship arrives on sol ' + (WIN_SOL + 1) + '.',
+        schedule: null, hist: [], over: null, report: 'Welcome to Mars! Every building starts OFF, so switch some ON. Keep the crew alive until the rescue ship arrives on sol ' + (WIN_SOL + 1) + '.',
         decQueue: [], decDone: 0, stats: { upgrades: 0, blackouts: 0, decisions: 0 }
       };
       st.schedule = makeSchedule(rand);
@@ -6958,9 +7245,10 @@ body:not(.kids) #kids{display:none!important}
     function toggle(st, id) {
       if (st.over || id === 'solar') return { ok: false, msg: '' };
       const m = st.mods[id];
-      if (m.on) { m.on = false; return { ok: true, msg: MODS[id].name + ' switched OFF.' }; }
+      if (st.flipped && st.flipped[id]) return { ok: false, msg: '🔒 ' + MODS[id].name + ' was already switched this sol. You can change it again tomorrow.' };
+      if (m.on) { m.on = false; st.flipped[id] = true; return { ok: true, msg: MODS[id].name + ' switched OFF for today.' }; }
       if (powerLeft(st) < drawOf(st, id)) return { ok: false, msg: 'Not enough power! ' + MODS[id].name + ' needs ' + drawOf(st, id) + ' kW. Switch something else off first.' };
-      m.on = true; return { ok: true, msg: MODS[id].name + ' is ON.' };
+      m.on = true; st.flipped[id] = true; return { ok: true, msg: MODS[id].name + ' is ON for today.' };
     }
     function upgradeCost(st, id) { const l = lvl(st, id); return l >= 3 ? null : UP_COST[l - 1]; }
     function canUpgrade(st, id) { const c = upgradeCost(st, id); return c !== null && powerLeft(st) >= c && !st.over && st.upSol !== st.sol; }
@@ -7177,7 +7465,7 @@ body:not(.kids) #kids{display:none!important}
       if (st.shield <= 0) { st.over = { win: false, why: 'Radiation shielding failed on sol ' + st.sol + '. The crew had to leave early.' }; return lines; }
       if (st.sol >= WIN_SOL) { st.over = { win: true, why: 'The rescue ship landed! You kept the crew alive for ' + WIN_SOL + ' sols.' }; return lines; }
       // 5. a new day
-      st.sol++; st.spent = 0; st.carry = { power: st.nextCarry.power, flare: 1 }; st.nextCarry = { power: 0, flare: 1 };
+      st.sol++; st.flipped = {}; st.spent = 0; st.carry = { power: st.nextCarry.power, flare: 1 }; st.nextCarry = { power: 0, flare: 1 };
       const sup = supply(st);
       const order = ['comms', 'silo', 'lab', 'hab'];
       const off = [];
@@ -7229,7 +7517,7 @@ body:not(.kids) #kids{display:none!important}
         const m = st.mods[id], l = m.lvl;
         $('lv-' + id).innerHTML = [1, 2, 3].map((n) => '<i class="' + (n <= l ? 'on' : '') + '"></i>').join('');
         if (id === 'solar') { $('mt-' + id).textContent = '+' + Math.round(SOLAR_KW[l - 1] * w.power) + ' kW today'; $('mu-' + id).textContent = ''; }
-        else { const sw = $('sw-' + id); sw.textContent = m.on ? 'ON' : 'OFF'; sw.classList.toggle('on', m.on); sw.disabled = !!st.over; $('mt-' + id).textContent = '⚡ uses ' + drawOf(st, id) + ' kW'; $('mu-' + id).textContent = MODS[id].stat ? '+' + gainOf(st, id) + '% / night' : ''; }
+        else { const sw = $('sw-' + id); const lk = !!(st.flipped && st.flipped[id]); sw.textContent = (m.on ? 'ON' : 'OFF') + (lk ? ' 🔒' : ''); sw.classList.toggle('on', m.on); sw.classList.toggle('locked', lk); sw.title = lk ? 'Locked for today. You can change it again tomorrow.' : ''; sw.disabled = !!st.over; $('mt-' + id).textContent = '⚡ uses ' + drawOf(st, id) + ' kW'; $('mu-' + id).textContent = MODS[id].stat ? '+' + gainOf(st, id) + '% / night' : ''; }
         const c = upgradeCost(st, id), up = $('up-' + id);
         up.textContent = c === null ? 'MAX ✔' : '⬆ Upgrade (' + c + ' kW)'; up.disabled = c === null || !canUpgrade(st, id);
       }
@@ -7288,7 +7576,9 @@ body:not(.kids) #kids{display:none!important}
       showModal('<h2>🚀 Mars Base Jr.</h2><p>Your crew lives on Mars. Keep them alive until the <b>rescue ship</b> comes after sol ' + WIN_SOL + '!</p>' +
         '<p>⚡ Each sol (Mars day) the Solar Array gives you <b>power</b>. Spend it to:</p>' +
         '<p>🔘 switch buildings <b>ON</b> or <b>OFF</b> (click one on the map or use the cards at the bottom) (they use power while on)<br>⬆ <b>upgrade</b> buildings (a one-time cost in power today)</p>' +
-        '<p>Every night Mars takes a little <b>💨 Life Support</b> and <b>🛡️ Radiation Shield</b> away. Your buildings give them back. Dust storms cut power, and solar flares hit the shield!</p>' +
+        '<p>🏗️ <b>Every building starts OFF.</b> Turn on the ones you want. Once you flip a switch it is <b>locked 🔒 until tomorrow</b>, and the buildings that are ON stay ON when a new sol starts.</p>' +
+        '<p>👆 Click a building on the map or its card to pick it (a little orange arrow shows your pick). There are no doors to open.</p>' +
+        '<p>Every night Mars takes a little <b>💨 Life Support</b> and <b>🛡️ Radiation Shield</b> away. Your buildings give them back. Dust storms cut power, and solar flares hit the shield! On a flare day a <b>blue bubble</b> over a building means the Comms Dish warned you, so it is protected. A <b>red shimmer</b> means it is not. Blowing dust shows a dust storm.</p>' +
         '<div class="fact">🔭 Based on real NASA science: Mars radiation, dust storms that blocked the Opportunity rover’s solar panels, and the “sol” day. Numbers are simplified for a game.</div>' +
         '<button class="big-btn" id="k_go">LET’S GO!</button>');
       $('go').addEventListener('click', hideModal);
@@ -7324,11 +7614,26 @@ body:not(.kids) #kids{display:none!important}
     //  GLUE: connect the kids game to the v12 3D base
     // =====================================================================
     const K2F = { hab: 'habitation', silo: 'silo', lab: 'research', comms: 'comms', solar: 'solar' };
-    const ringMesh = new THREE.Mesh(new THREE.RingGeometry(1.5, 1.8, 40), new THREE.MeshBasicMaterial({ color: 0xff8a3d, side: THREE.DoubleSide, transparent: true, opacity: 0.9, depthTest: false }));
-    ringMesh.rotation.x = -Math.PI / 2; ringMesh.renderOrder = 8; ringMesh.visible = false; baseGroup.add(ringMesh);
+    // selection marker: a little bobbing orange arrow above the chosen building (the old flat disk overlapped its neighbours)
+    const arrow = new THREE.Group();
+    { const cone = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.55, 4), new THREE.MeshBasicMaterial({ color: 0xff8a3d }));
+      cone.rotation.x = Math.PI; cone.rotation.y = Math.PI / 4; arrow.add(cone); }
+    arrow.visible = false; baseGroup.add(arrow);
+    let arrowY = 0;
+    (function bob() { if (arrow.visible) arrow.position.y = arrowY + Math.sin(performance.now() / 260) * 0.1; requestAnimationFrame(bob); })();
     const view = {
-      select(id) { const f = K2F[id], p = LBL_POS[f]; if (!p) return; ringMesh.position.set(p[0], 0.35, p[2]); ringMesh.visible = true; },
+      select(id) { const f = K2F[id], p = LBL_POS[f]; if (!p) return; arrowY = p[1] - 1.0; arrow.position.set(p[0], arrowY, p[2]); arrow.visible = true; },
       update(st) {
+        window.__fxJr = true;
+        window.__fxProtected = (id, wk) => wk === 'flare' && !!st.mods.comms.on && ['habitation', 'research', 'silo', 'comms'].includes(id);
+        try {
+          const pf = (f, kind) => { try { window.__fxPulse(f, kind); } catch (_) {} };
+          if (view._prev) {
+            for (const k of MOD_IDS) { const o = view._prev.mods[k], n = st.mods[k]; if ((n.on && !o.on) || n.lvl > o.lvl) pf(K2F[k], 'good'); }
+            if (st.sol > view._prev.sol && weatherOf(st, view._prev.sol) === 'flare') for (const f of ['habitation', 'research', 'silo']) pf(f, view._prev.mods.comms.on ? 'shield' : 'bad');
+          }
+          view._prev = { sol: st.sol, mods: JSON.parse(JSON.stringify(st.mods)) };
+        } catch (e) { console.warn(e); }
         for (const k of MOD_IDS) { const f = K2F[k]; if (f !== 'solar') state.on[f] = st.mods[k].on; state.levels[f] = st.mods[k].lvl; }
         state.on.solar = true; state.sol = st.sol;
         const w = weatherOf(st); state.forecast = { type: (w === 'storm' || w === 'dust') ? 'dust' : (w === 'flare' ? 'flare' : 'quiet') };
@@ -7353,6 +7658,12 @@ body:not(.kids) #kids{display:none!important}
       if (data.kind === 'door' || data.kind === 'building-body') openDrawer(data.facilityId);
       else if (data.kind === 'info') showInfo(data);
     };
+    // Jr. has no doors at all (no walking inside): remove the door models and the door click zones
+    try {
+      (window.__doorVis || []).forEach((o) => o.parent && o.parent.remove(o));
+      (window.__doorHuts || []).forEach((h) => { h.g.parent && h.g.parent.remove(h.g); h.body.parent && h.body.parent.remove(h.body); const i = bodyZones.indexOf(h.body); if (i >= 0) bodyZones.splice(i, 1); const j = clickableZones.indexOf(h.body); if (j >= 0) clickableZones.splice(j, 1); });
+      for (let i = clickableZones.length - 1; i >= 0; i--) { const u = clickableZones[i].userData; if (u && u.kind === 'door') clickableZones.splice(i, 1); }
+    } catch (_) {}
     // simpler map for the little kids: only the power source and the weather station stay outside
     try { const eg = window.__equipGroup, drop = eg.children.slice(2); drop.forEach((x) => eg.remove(x));
       for (let i = clickableZones.length - 1; i >= 0; i--) { const u = clickableZones[i].userData; if (u && u.kind === 'info' && drop.includes(u.visualGroup)) clickableZones.splice(i, 1); } } catch (_) {}
@@ -7365,7 +7676,7 @@ body:not(.kids) #kids{display:none!important}
     cutsceneScenes[1].title = 'POWER COMES FROM THE SUN';
     cutsceneScenes[1].text = 'Every sol the Solar Array gives you power. Dust storms block the Sun, so power drops. Spend it wisely!';
     cutsceneScenes[2].title = 'CLICK A BUILDING';
-    cutsceneScenes[2].text = 'Click any building to switch it ON or OFF, or to upgrade it. Drag to spin the map, scroll to zoom.';
+    cutsceneScenes[2].text = 'Every building starts OFF. Pick one (an orange arrow shows it) and switch it ON, or upgrade it. You can flip each switch once a sol, and buildings that are ON stay ON tomorrow. Drag to spin the map, scroll to zoom.';
 
     const _egm = enterGameMode; let introShown = false;
     const fixTray = () => { const h = $('tray').offsetHeight; if (h > 20) document.documentElement.style.setProperty('--trayh', h + 'px'); };
